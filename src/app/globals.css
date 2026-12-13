@@ -233,7 +233,7 @@ main {
 
 .body {
   max-width: 36ch;
-  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  font-size: clamp(0.95rem, 3.5vw, 1.2rem);
   font-weight: 380;
   line-height: 1.5;
   color: var(--mute);
@@ -1374,22 +1374,43 @@ main {
   .hof__img { position: absolute; }
 }
 
-/* Mobile: single column scroll like reels */
+/* Mobile: horizontal scroll like reels */
 @media (max-width: 540px) {
   .hof {
-    overflow-y: auto;
-    grid-template-rows: auto auto;
+    grid-template-rows: auto auto auto;
+    padding-bottom: clamp(1.5rem, 3vh, 2rem);
   }
   .hof__grid {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: visible;
+    gap: 0.75rem;
+    padding: 0.25rem 0.25rem 0.5rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
+  .hof__grid::-webkit-scrollbar { display: none; }
+  .hof__tile,
   .hof__tile--hero,
-  .hof__tile--wide { grid-column: 1; aspect-ratio: 9 / 14; }
   .hof__tile--tall,
-  .hof__tile--normal { aspect-ratio: 9 / 14; }
+  .hof__tile--wide,
+  .hof__tile--normal {
+    flex: none;
+    width: 70vw;
+    max-width: 260px;
+    aspect-ratio: 3 / 4;
+    grid-column: auto;
+    grid-row: auto;
+    scroll-snap-align: start;
+  }
+  .hof__tile--hero {
+    width: 75vw;
+    max-width: 280px;
+  }
   .hof__overlay { opacity: 1; }
-  .hof__play { opacity: 0; }
+  .hof__play { display: none; }
 }
 
 /* ---------- Range stops ---------- */
@@ -1581,8 +1602,9 @@ main {
 
 .circle__line {
   max-width: 30ch;
-  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  font-size: clamp(0.95rem, 3.5vw, 1.3rem);
   color: var(--mute);
+  padding: 0 var(--pad);
 }
 
 .film .circle__stop .ln > span {
@@ -1682,7 +1704,7 @@ main {
 }
 
 .clock__city {
-  font-size: clamp(1.4rem, 2.6vw, 2.6rem);
+  font-size: clamp(1.1rem, 4vw, 2.6rem);
   font-weight: 650;
   font-stretch: 84%;
   letter-spacing: -0.018em;
@@ -1928,11 +1950,13 @@ main {
 }
 
 .scale__title {
-  font-size: clamp(3rem, 11vw, 12rem);
+  font-size: clamp(2.2rem, 11vw, 12rem);
   font-weight: 700;
   font-stretch: 75%;
   letter-spacing: -0.03em;
   line-height: 0.85;
+  text-align: center;
+  padding: 0 var(--pad);
 }
 
 .scale__note {
@@ -3258,15 +3282,11 @@ a.case__media-placeholder:hover {
 }
 
 @media (max-width: 680px) {
-  .imdb-section {
-    grid-template-columns: 1fr;
-  }
-  .imdb-section__poster {
-    display: none;
-  }
-  .imdb-section__card {
-    max-width: 100%;
-  }
+  .imdb-section { grid-template-columns: 1fr; }
+  .imdb-section__poster { display: none; }
+  .imdb-section__card { max-width: 100%; }
+  .imdb-section__inner { padding-top: clamp(5rem, 11vh, 6rem); }
+  .imdb-section__hed { font-size: clamp(2rem, 10vw, 3.5rem) !important; }
 }
 
 /* ---------- Home: work categories carousel ---------- */
@@ -3415,7 +3435,11 @@ a.case__media-placeholder:hover {
 }
 
 @media (max-width: 680px) {
-  .wcat__card { width: clamp(12rem, 65vw, 16rem); }
+  .wcat { padding-left: var(--pad); padding-right: 0; }
+  .wcat__track { padding-right: var(--pad); }
+  .wcat__card { width: clamp(10rem, 55vw, 14rem); }
+  .wcat__note { display: none; }
+  .wcat__foot { padding-right: var(--pad); }
 }
 
 /* ---------- Home: work folders section (legacy, kept for reference) ---------- */
@@ -4198,6 +4222,13 @@ a.case__media-placeholder:hover {
   .end-section__right {
     justify-items: start;
     text-align: left;
+  }
+  .end-section__email {
+    font-size: clamp(1rem, 5vw, 1.6rem);
+    word-break: break-all;
+  }
+  .end-section__name .title--name {
+    font-size: clamp(3rem, 18vw, 8rem) !important;
   }
 }
 
@@ -6350,10 +6381,22 @@ html.is-modal .dock {
 
 @media (max-width: 680px) {
   .hx__lead-center {
-    font-size: clamp(2.2rem, 12vw, 5rem);
+    font-size: clamp(2rem, 11vw, 4rem);
   }
   .hx__slot--center {
-    font-size: clamp(4rem, 22vw, 10rem);
+    font-size: clamp(3.5rem, 20vw, 8rem);
+  }
+  .hx__center-body {
+    gap: clamp(0.75rem, 2vh, 1.5rem);
+    padding: 0 var(--pad);
+    width: 100%;
+  }
+  .hx__title--center {
+    align-items: center;
+  }
+  .hero__sub--center {
+    font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+    max-width: 32ch;
   }
 }
 
