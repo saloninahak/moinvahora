@@ -27,14 +27,6 @@ export function Hud({ name, primary, contact }: Props) {
         <Link className="hud__name" href="/" onClick={tap}>
           {name}
         </Link>
-        <div className="hud__chapter" aria-hidden="true">
-          <span data-hud-index />
-          <span data-hud-chapter />
-          <span className="hud__tc">
-            <i className="hud__rec" />
-            <span data-hud-tc>00:00:00:00</span>
-          </span>
-        </div>
       </header>
 
       <nav className="dock" aria-label="Actions">

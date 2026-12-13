@@ -14,21 +14,72 @@
  *   Moin    focus racks onto the person; his titles
  *   Contact his name, the links
  */
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { direct, lerp, range, smooth, steps } from '@/lib/director';
 import { Chapter, Lines, enterShot, setVar, showItem, showSteps } from '@/components/film/kit';
 import { story, storyShots } from '@content/story';
-import { Haptic, hapticOnChange } from '@/lib/haptics';
+import { Haptic, hapticOnChange, buzz } from '@/lib/haptics';
 import { Hero } from '@/components/story/Hero';
+import { categories, projects, type Category } from '@content/projects';
+import { director } from '@/lib/director';
+import { useMemo } from 'react';
 
 const shotSrc = (i: number) => storyShots[Math.max(0, Math.min(storyShots.length - 1, i))];
 const pad2 = (n: number) => String(Math.round(n)).padStart(2, '0');
 const ext = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {});
 
 /* ======================================================================
-   2 · Cut: the live edit
+   1.5 · IMDb: dedicated credit section
    ====================================================================== */
+
+function Imdb() {
+  const c = story.imdb;
+  return (
+    <Chapter
+      name={c.chapter}
+      length={1.4}
+      drive={(_p, _l, _el) => { direct({ shot: 15, win: 0, dim: 0, zoom: 1 }); }}
+      className="ch--imdb ch--plain"
+    >
+      <div className="imdb-section">
+        <div className="imdb-section__inner">
+          <a className="imdb-section__badge rv rv--fade" data-at={0}
+            href={c.href} target="_blank" rel="noreferrer">
+            <b className="credit-line__badge">{c.badge}</b>
+            <span className="imdb__kicker">{c.kicker}</span>
+          </a>
+
+          <Lines lines={[c.headline]} className="title title--lg imdb-section__hed" at={0} />
+
+          <p className="body rv rv--fade" data-at={0} style={{ '--d': '180ms' } as CSSProperties}>
+            {c.sub}
+          </p>
+
+          <div className="imdb-section__card rv rv--fade" data-at={0}
+            style={{ '--d': '280ms' } as CSSProperties}>
+            <span className="imdb-section__role">{c.credit.role}</span>
+            <span className="imdb-section__title">{c.credit.title}</span>
+            <span className="imdb-section__meta">{c.credit.type} · {c.credit.year}</span>
+          </div>
+
+          <a className="work-cta rv rv--fade" data-at={0}
+            href={c.href} target="_blank" rel="noreferrer"
+            style={{ '--d': '380ms' } as CSSProperties}>
+            {c.cta} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        {/* Poster — right side */}
+        <div className="imdb-section__poster rv rv--fade" data-at={0} style={{ '--d': '200ms' } as CSSProperties}>
+          <img src="/images/dr-d-show-poster.webp" alt="The Mr. D Show poster" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </Chapter>
+  );
+}
+
+
 
 function Cut() {
   const c = story.cut;
@@ -159,7 +210,6 @@ const CLIP_SHOTS = [2, 3, 5, 7, 8, 9, 11, 12, 14, 4, 10, 13];
 function Scale() {
   const c = story.scale;
   const n = c.reel.length;
-  const counter = useRef<HTMLSpanElement>(null);
   return (
     <Chapter
       name={c.chapter}
@@ -167,31 +217,19 @@ function Scale() {
       drive={(p, l, el) => {
         const montage = l < 0.58;
         const t = range(l, 0.02, 0.58);
-        // Twice through, faster the second time: rhythm, not a slideshow.
         const beat = t < 0.55 ? (t / 0.55) * n : n + ((t - 0.55) / 0.45) * n;
         const i = Math.min(2 * n - 1, Math.floor(beat)) % n;
-        // Entering the work: the film window opens from the centre as the section rises.
         if (l <= 0) direct({ shot: c.reel[0].shot, dim: 0.5, win: smooth(range(p, 0.05, window.innerHeight / el.offsetHeight)) });
         else if (montage) direct({ shot: c.reel[i].shot, cut: 1, dim: 0.66, zoom: 1.05 + (beat % 1) * 0.05, warp: 0.08 });
         else direct({ shot: c.hold.shot, dim: lerp(0.3, 0.52, range(l, 0.68, 0.82)), zoom: lerp(1.0, 1.1, range(l, 0.58, 1)), warp: 0.06 });
         showItem(el, montage && l > 0 ? i : -1, true);
         el.classList.toggle('is-hold', !montage);
-        if (counter.current) counter.current.textContent = `${pad2(montage ? i + 1 : n + 1)} / ${pad2(n + 1)}`;
-        // A rising pulse as the film window opens, a hit on every hard cut
-        // (faster on the second pass), and a heavy landing on the stadium.
-        const opening = range(p, 0.05, window.innerHeight / el.offsetHeight);
-        hapticOnChange('scale-open', opening > 0.5 ? 1 : -1, Haptic.rise);
+        hapticOnChange('scale-open', range(p, 0.05, window.innerHeight / el.offsetHeight) > 0.5 ? 1 : -1, Haptic.rise);
         hapticOnChange('scale-hold', montage ? -1 : 1, Haptic.land);
         hapticOnChange('scale-cut', montage && l > 0 ? Math.floor(beat) : -1, Haptic.cut);
       }}
       className="ch--scale"
     >
-      <div className="scale__head">
-        <span className="kicker">{c.kicker}</span>
-        <span className="scale__count" ref={counter}>
-          01 / {pad2(n + 1)}
-        </span>
-      </div>
       <ol className="scale__reel">
         {c.reel.map((r, i) => (
           <li key={r.title} className="scale__cut" data-item={i}>
@@ -214,7 +252,140 @@ function Scale() {
 }
 
 /* ======================================================================
-   4 · Circle: the garba thread
+   3.5 · Work categories carousel — horizontal scroll with arrow nav.
+   Shows every category of work as a card. Click goes to /work?c=id.
+   Sits between Scale and Reels so the visitor sees the full breadth
+   right after the big-room montage.
+   ====================================================================== */
+
+const CAT_SHOTS: Record<string, number> = {
+  brand: 2, event: 3, australia: 10, stage: 11,
+  music: 13, film: 0, tv: 14, culture: 8, sport: 5, tech: 4, launch: 2,
+};
+
+function WorkCategories() {
+  const c = story.folders;
+  const track = useRef<HTMLDivElement>(null);
+  const [canLeft, setCanLeft] = useState(false);
+  const [canRight, setCanRight] = useState(true);
+  const cats = categories.filter(cat => cat.id !== 'all' && cat.id !== 'testimonial');
+
+  const checkScroll = () => {
+    const el = track.current;
+    if (!el) return;
+    setCanLeft(el.scrollLeft > 8);
+    setCanRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 8);
+  };
+
+  const scroll = (dir: 'left' | 'right') => {
+    const el = track.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>('.wcat__card');
+    const step = card ? card.offsetWidth + 16 : 300;
+    el.scrollBy({ left: dir === 'right' ? step * 2 : -step * 2, behavior: 'smooth' });
+  };
+
+  return (
+    <Chapter
+      name={c.chapter}
+      length={1}
+      drive={(_p, _l) => { direct({ shot: 3, win: 0, dim: 0, zoom: 1 }); }}
+      className="ch--wcat ch--plain"
+    >
+      <div className="wcat">
+        <header className="wcat__head">
+          <span className="kicker">{c.kicker}</span>
+          <div className="wcat__nav">
+            <button className={`wcat__arrow${!canLeft ? ' is-off' : ''}`} onClick={() => scroll('left')} aria-label="Scroll left">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9l5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </button>
+            <button className={`wcat__arrow${!canRight ? ' is-off' : ''}`} onClick={() => scroll('right')} aria-label="Scroll right">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 4l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div className="wcat__track" ref={track} onScroll={checkScroll}>
+          {cats.map((cat) => {
+            const inside = projects.filter(p => p.cats.includes(cat.id as Category));
+            const img = inside[0]?.image ?? storyShots[0];
+            const shot = CAT_SHOTS[cat.id] ?? 0;
+            return (
+              <Link
+                key={cat.id}
+                href={`/work?c=${cat.id}`}
+                className="wcat__card"
+                onMouseEnter={() => Object.assign(director, { shot, dim: 0.5, focus: 0.08, warp: 0.06, burn: 0 })}
+                onMouseLeave={() => Object.assign(director, { dim: 0.82, focus: 0.5 })}
+                onClick={() => buzz(Haptic.step, { gesture: true })}
+              >
+                <div className="wcat__img" style={{ backgroundImage: `url(${img})` }} />
+                <div className="wcat__body">
+                  <span className="wcat__count">{String(inside.length).padStart(2, '0')}</span>
+                  <span className="wcat__name">{cat.label}</span>
+                  <span className="wcat__note">{cat.note}</span>
+                  <span className="wcat__go" aria-hidden="true">→</span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+
+        <div className="wcat__foot">
+          <Link href="/work" className="work-cta">
+            {c.cta.label} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+    </Chapter>
+  );
+}
+
+
+
+function Reels() {
+  const c = story.reels;
+  return (
+    <Chapter
+      name={c.chapter}
+      length={1}
+      drive={(_p, _l) => { direct({ shot: 8, win: 0, dim: 0, zoom: 1 }); }}
+      className="ch--reels ch--plain"
+    >
+      <div className="hof">
+        <header className="hof__head">
+          <span className="kicker">{c.kicker}</span>
+          <p className="hof__hed">{c.headline}</p>
+        </header>
+        <div className="hof__grid">
+          {c.items.map((item, i) => (
+            <a
+              key={i}
+              className={`hof__tile hof__tile--${i} hof__tile--${item.size}`}
+              href={item.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <div className="hof__img" style={{ backgroundImage: `url(${item.img})` }} />
+              <div className="hof__overlay">
+                <span className="hof__title">{item.title}</span>
+                <span className="hof__sub">{item.sub}</span>
+              </div>
+              <span className="hof__play" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M6 4l12 6-12 6V4z"/>
+                </svg>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </Chapter>
+  );
+}
+
+/* ======================================================================
+   4 · Circle: spinning ring with year/place/line stops
    ====================================================================== */
 
 const RING = [8, 9, 12, 16, 11, 14, 8, 9, 12, 16, 11, 14, 9, 8];
@@ -222,10 +393,11 @@ const RING = [8, 9, 12, 16, 11, 14, 8, 9, 12, 16, 11, 14, 9, 8];
 function Circle() {
   const c = story.circle;
   const n = c.stops.length;
+
   return (
     <Chapter
       name={c.chapter}
-      length={3}
+      length={3.5}
       drive={(p, l, el) => {
         const s = steps(range(l, 0.06, 0.84), n, 0.35);
         direct({ shot: enterShot(el, p, 7, 8), focus: 0.75, warp: 0.35, dim: 0.72, zoom: 1.06 });
@@ -234,7 +406,7 @@ function Circle() {
         showItem(el, s.index, l > 0.02);
         showSteps(el, l > 0.02 ? s.index + 1 : 0);
         hapticOnChange('circle', l > 0.02 ? s.index : -1, Haptic.step);
-        el.classList.toggle('is-out', l > 0.86);
+        el.classList.toggle('is-out', l > 0.88);
       }}
       className="ch--circle"
     >
@@ -253,17 +425,15 @@ function Circle() {
         </div>
       </div>
 
-      <p className="kicker circle__intro rv rv--fade" data-at={0} data-out={0.86}>
+      <p className="kicker circle__intro rv rv--fade" data-at={0} data-out={0.88}>
         {c.intro}
       </p>
 
       <ol className="circle__stops">
         {c.stops.map((s, i) => (
-          <li key={s.year} className="circle__stop" data-item={i}>
+          <li key={i} className="circle__stop" data-item={i}>
             <span className="circle__year">
-              <span className="ln">
-                <span>{s.year}</span>
-              </span>
+              <span className="ln"><span>{s.year}</span></span>
             </span>
             <span className="circle__place">{s.place}</span>
             <span className="circle__line">{s.line}</span>
@@ -272,7 +442,7 @@ function Circle() {
       </ol>
 
       <div className="frame frame--center circle__outro">
-        <Lines lines={[c.outro]} className="title title--lg" at={0.87} />
+        <Lines lines={[c.outro]} className="title title--lg" at={0.92} />
       </div>
     </Chapter>
   );
@@ -503,9 +673,16 @@ function Cross() {
 
         <div className="cross__wall">
           <Lines lines={c.title} className="title title--lg" at={0.42} />
-          <ul className="clients">
-            {c.clients.map((name, i) => (
+          <ul className="clients clients--featured">
+            {c.clientsFeatured.map((name, i) => (
               <li key={name} className="rv rv--fade" data-at={0.5 + i * 0.03}>
+                {name}
+              </li>
+            ))}
+          </ul>
+          <ul className="clients clients--secondary">
+            {c.clients.map((name, i) => (
+              <li key={name} className="rv rv--fade" data-at={0.56 + i * 0.03}>
                 {name}
               </li>
             ))}
@@ -578,8 +755,93 @@ function Stage() {
 }
 
 /* ======================================================================
-   8 · Moin: out of the film. The window closes as this section rises,
-   and Moin is introduced on a normal page.
+   7.5 · Folders: every category of work, as glass tiles.
+   Same aesthetic as /work — the WebGL stage previews each category
+   image on hover, so the visitor gets a feel for each world before clicking.
+   ====================================================================== */
+
+function Folders() {
+  const c = story.folders;
+  const root = useRef<HTMLDivElement>(null);
+
+  // Pick one representative project image per category for stage previews
+  const catShots = useMemo(() => {
+    return categories
+      .filter(cat => cat.id !== 'all')
+      .map(cat => {
+        const proj = projects.find(p => p.cats.includes(cat.id as Category));
+        return proj?.image ?? storyShots[0];
+      });
+  }, []);
+
+  const preview = (shot: string | null) => {
+    if (!shot) {
+      Object.assign(director, { dim: 0.82, focus: 0.5 });
+    } else {
+      const idx = catShots.indexOf(shot);
+      Object.assign(director, { shot: Math.max(0, idx), dim: 0.55, focus: 0.1, warp: 0.06, burn: 0 });
+    }
+  };
+
+  return (
+    <Chapter
+      name={c.chapter}
+      length={1}
+      drive={(_p, _l) => { direct({ shot: 11, win: 0, dim: 0, zoom: 1 }); }}
+      className="ch--folders ch--plain"
+    >
+      <div className="folders-section" ref={root}>
+        <header className="folders-section__head">
+          <span className="kicker">{c.kicker}</span>
+          <h2 className="folders-section__hed">{c.headline}</h2>
+          <p className="folders-section__sub">{c.sub}</p>
+        </header>
+
+        <ul className="folders-shelf" aria-label="Work categories">
+          {categories.filter(cat => cat.id !== 'all' && cat.id !== 'testimonial').map((cat, n) => {
+            const inside = projects.filter(p => p.cats.includes(cat.id as Category));
+            const imgs = inside.slice(0, 3).map(p => p.image);
+            const shot = imgs[0] ?? null;
+            return (
+              <li key={cat.id} className="folders-shelf__item" style={{ '--n': n } as CSSProperties}>
+                <Link
+                  href={`/work?c=${cat.id}`}
+                  className="tile"
+                  onMouseEnter={() => preview(shot)}
+                  onMouseLeave={() => preview(null)}
+                  onFocus={() => preview(shot)}
+                  onBlur={() => preview(null)}
+                  onClick={() => buzz(Haptic.step, { gesture: true })}
+                >
+                  <span className="tile__tab" aria-hidden="true" />
+                  <span className="tile__peek" aria-hidden="true">
+                    {imgs.map((img, k) => (
+                      <img key={k} src={img} alt="" loading="lazy" decoding="async" style={{ '--k': k } as CSSProperties} />
+                    ))}
+                  </span>
+                  <span className="tile__body">
+                    <span className="tile__n">{String(inside.length).padStart(2, '0')}</span>
+                    <span className="tile__name">{cat.label}</span>
+                    <span className="tile__note">{cat.note}</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="folders-section__foot">
+          <Link href={c.cta.href} className="work-cta">
+            {c.cta.label} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+    </Chapter>
+  );
+}
+
+/* ======================================================================
+   8 · Moin: out of the film.
    ====================================================================== */
 
 function Self() {
@@ -641,31 +903,42 @@ function End() {
   const c = story.end;
   return (
     <Chapter id="end" name={c.chapter} length={1} drive={() => direct({ shot: 16, win: 0 })} className="ch--end ch--plain">
-      <div className="plain plain--end">
-        <p className="kicker rv rv--fade" data-at={0}>
-          {c.chapter}
-        </p>
-        <Lines lines={c.name} className="title title--name" at={0} />
-        <p className="lead rv rv--fade" data-at={0} style={{ '--d': '260ms' } as CSSProperties}>
-          {c.line}
-        </p>
-        <a className="contact__mail rv rv--fade" data-at={0} href={c.links[0].href} style={{ '--d': '360ms' } as CSSProperties}>
-          vahoramoin2896@gmail.com
+      <div className="end-section">
+
+        {/* Top: big name + line */}
+        <div className="end-section__top">
+          <Lines lines={c.name} className="title title--name end-section__name" at={0} />
+          <p className="end-section__line rv rv--fade" data-at={0} style={{ '--d': '200ms' } as CSSProperties}>
+            {c.line}
+          </p>
+        </div>
+
+        {/* Middle: email large */}
+        <a className="end-section__email rv rv--fade" data-at={0} href={c.links[0].href}
+          style={{ '--d': '300ms' } as CSSProperties}>
+          {c.links[0].href.replace('mailto:', '')}
         </a>
-        <ul className="links">
-          {c.links.slice(1).map((link, i) => (
-            <li key={link.label} className="rv rv--fade" data-at={0} style={{ '--d': `${440 + i * 60}ms` } as CSSProperties}>
-              <a className="links__a" href={link.href} {...ext(link.href)}>
-                {link.label}
-                <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <Link className="work-cta rv rv--fade" data-at={0} href={c.work.href} style={{ '--d': '700ms' } as CSSProperties}>
-          {c.work.label} <span aria-hidden="true">→</span>
-        </Link>
-        <p className="footer">{c.footer}</p>
+
+        {/* Bottom: links row + footer */}
+        <div className="end-section__bottom">
+          <ul className="end-section__links">
+            {c.links.slice(1).map((link, i) => (
+              <li key={link.label} className="rv rv--fade" data-at={0} style={{ '--d': `${380 + i * 55}ms` } as CSSProperties}>
+                <a href={link.href} {...ext(link.href)}>
+                  {link.label} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="end-section__right">
+            <Link className="work-cta rv rv--fade" data-at={0} href={c.work.href}
+              style={{ '--d': '600ms' } as CSSProperties}>
+              {c.work.label} <span aria-hidden="true">→</span>
+            </Link>
+            <p className="end-section__copy">{c.footer}</p>
+          </div>
+        </div>
+
       </div>
     </Chapter>
   );
@@ -675,8 +948,11 @@ export function Story() {
   return (
     <>
       <Hero />
+      <Imdb />
       <Cut />
       <Scale />
+      <WorkCategories />
+      <Reels />
       <Circle />
       <Build />
       <Cross />

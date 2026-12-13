@@ -15,8 +15,8 @@ const IDLE = { dim: 0.82, focus: 0.5, burn: 0 };
 const inFolder = (id: Folder) => projects.map((p, i) => ({ p, i })).filter(({ p }) => id === 'all' || p.cats.includes(id));
 /** The kinds of work (every folder except "Everything"). */
 const KINDS = categories.length - 1;
-/** "Everything" goes last: the folders lead with the range, not a list. */
-const FOLDERS = [...categories.filter((c) => c.id !== 'all'), ...categories.filter((c) => c.id === 'all')];
+/** "Everything" goes first. */
+const FOLDERS = [...categories.filter((c) => c.id === 'all'), ...categories.filter((c) => c.id !== 'all')];
 
 const readFolder = (): Folder | null => {
   const q = new URLSearchParams(window.location.search).get('c');

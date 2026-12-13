@@ -1,8 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from 'react';
 import { pauseScroll } from '@/lib/lenis';
-import { Haptic, buzz, hapticsOn, hapticsSupport, setHapticsOn, testBuzz } from '@/lib/haptics';
+import { Haptic, buzz, hapticsOn, hapticsSupport, setHapticsOn } from '@/lib/haptics';
 import { story } from '@content/story';
 
 const EVENT = 'moin:contact';
@@ -20,8 +20,7 @@ export function ContactPanel() {
   const c = story.contactPanel;
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [needs, setNeeds] = useState<string[]>([]);
-  const [when, setWhen] = useState<string>('');
+  const [brief, setBrief] = useState<string>('');
   const [haptic, setHaptic] = useState(true);
   const [support, setSupport] = useState<'vibrate' | 'tap' | 'none'>('none');
   const sheet = useRef<HTMLElement>(null);
@@ -116,30 +115,6 @@ export function ContactPanel() {
     window.setTimeout(() => setCopied(false), 2200);
   };
 
-  const toggleNeed = (n: string) => {
-    buzz(Haptic.tick, { gesture: true });
-    setNeeds((v) => (v.includes(n) ? v.filter((x) => x !== n) : [...v, n]));
-  };
-
-  const pickWhen = (w: string) => {
-    buzz(Haptic.tick, { gesture: true });
-    setWhen((v) => (v === w ? '' : w));
-  };
-
-  const mailto = useMemo(() => {
-    const subject = needs.length ? `${c.subject} · ${needs.join(', ')}` : c.subject;
-    const body = [
-      'Hi Moin,',
-      '',
-      needs.length ? `I need: ${needs.join(', ')}` : 'I need: ',
-      when ? `When: ${when}` : 'When: ',
-      '',
-      'About the project:',
-      '',
-    ].join('\n');
-    return `mailto:${c.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  }, [needs, when, c.email, c.subject]);
-
   // Swipe down to close (phones): drag from the grab bar or the header.
   const onDragStart = (e: RPointerEvent) => {
     if (e.pointerType === 'mouse' || (e.target as HTMLElement).closest('button, a, label')) return;
@@ -166,18 +141,6 @@ export function ContactPanel() {
   };
 
   const [testNote, setTestNote] = useState('');
-  const runTest = () => {
-    const r = testBuzz();
-    setTestNote(
-      r === 'ok'
-        ? 'Sent. Nothing? Take the phone off Silent / Do Not Disturb and turn on touch vibration.'
-        : r === 'blocked'
-          ? 'This browser blocked vibration. Open the site in Chrome.'
-          : r === 'tap'
-            ? 'iPhone ticks on every tap. Nothing? Settings › Sounds & Haptics › System Haptics.'
-            : 'No vibration on this device.',
-    );
-  };
 
   return (
     <div className={`cp${open ? ' is-open' : ''}`} aria-hidden={!open}>
@@ -213,28 +176,15 @@ export function ContactPanel() {
         </div>
 
         <div className="cp__brief cp__in" style={{ '--k': 3 } as CSSProperties}>
-          <p className="cp__kicker">{c.briefKicker}</p>
-          <fieldset className="cp__set">
-            <legend>{c.needLabel}</legend>
-            <div className="cp__chips">
-              {c.needs.map((n) => (
-                <button key={n} type="button" className="cp__chip" aria-pressed={needs.includes(n)} onClick={() => toggleNeed(n)}>
-                  {n}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset className="cp__set">
-            <legend>{c.whenLabel}</legend>
-            <div className="cp__chips">
-              {c.whens.map((w) => (
-                <button key={w} type="button" className="cp__chip" aria-pressed={when === w} onClick={() => pickWhen(w)}>
-                  {w}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <a className={`cp__send${needs.length ? ' is-ready' : ''}`} href={mailto} onClick={() => buzz(Haptic.success, { gesture: true })}>
+          <textarea
+            id="cp-brief"
+            className="cp__brief-text"
+            placeholder={`Tell Moin what you're working on — the project, what you need, when you need it, and anything else that matters.`}
+            value={brief}
+            onChange={(e) => setBrief(e.target.value)}
+            rows={5}
+          />
+          <a className="cp__send is-ready" href={`mailto:${c.email}?subject=${encodeURIComponent(c.subject)}&body=${encodeURIComponent(brief || '')}`} onClick={() => buzz(Haptic.success, { gesture: true })}>
             <span>{c.send}</span>
             <span aria-hidden="true">→</span>
           </a>
@@ -252,28 +202,16 @@ export function ContactPanel() {
 
         <footer className="cp__foot cp__in" style={{ '--k': 5 } as CSSProperties}>
           {support !== 'none' ? (
-            <span className="cp__hap">
-              <label className="cp__toggle">
-                <input type="checkbox" role="switch" {...{ switch: '' }} checked={haptic} onChange={toggleHaptics} />
-                <span className="cp__track" aria-hidden="true">
-                  <i />
-                </span>
-                {c.haptics}
-              </label>
-              <button type="button" className="cp__test" onClick={runTest}>
-                Test
-              </button>
-            </span>
+            <label className="cp__toggle">
+              <input type="checkbox" role="switch" {...{ switch: '' }} checked={haptic} onChange={toggleHaptics} />
+              <span className="cp__track" aria-hidden="true"><i /></span>
+              {c.haptics}
+            </label>
           ) : (
             <span />
           )}
           <span className="cp__hint">{c.hint}</span>
         </footer>
-        {testNote ? (
-          <p className="cp__note" role="status">
-            {testNote}
-          </p>
-        ) : null}
       </section>
     </div>
   );
