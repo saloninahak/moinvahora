@@ -5,16 +5,16 @@
  * one set-piece that uses the craft it is about:
  *   Hero    calm: who he is and the proof, on the first screen
  *   Cut     the sentence is edited down live as you scroll
- *   Scale   hard-cut montage that stops dead on the stadium
- *   Circle  a garba circle of frames that widens edition by edition
- *   Build   a brand is built on an artboard; the blurred event behind it
- *           comes into focus when the work is done
+ *   Scale   hard-cut montage that stops on the Mitrac C7 kiosk film
+ *   Corporate  product, SaaS and launch films, with a hire button
+ *   Reels   workshop, kids and artist reels
+ *   Circle  a ring of frames that widens one kind of work at a time
  *   Cross   live Ahmedabad and Melbourne clocks, a flight line, clients
  *   Stage   a playbill that scrolls past while the picture breathes to sound
  *   Moin    focus racks onto the person; his titles
  *   Contact his name, the links
  */
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
 import { direct, lerp, range, smooth, steps } from '@/lib/director';
 import { Chapter, Lines, enterShot, setVar, showItem, showSteps } from '@/components/film/kit';
@@ -23,6 +23,7 @@ import { Haptic, hapticOnChange, buzz } from '@/lib/haptics';
 import { Hero } from '@/components/story/Hero';
 import { categories, projects, type Category } from '@content/projects';
 import { director } from '@/lib/director';
+import { pauseScroll, scrollToTarget } from '@/lib/lenis';
 import { useMemo } from 'react';
 
 const shotSrc = (i: number) => storyShots[Math.max(0, Math.min(storyShots.length - 1, i))];
@@ -221,7 +222,8 @@ function Scale() {
         const i = Math.min(2 * n - 1, Math.floor(beat)) % n;
         if (l <= 0) direct({ shot: c.reel[0].shot, dim: 0.5, win: smooth(range(p, 0.05, window.innerHeight / el.offsetHeight)) });
         else if (montage) direct({ shot: c.reel[i].shot, cut: 1, dim: 0.66, zoom: 1.05 + (beat % 1) * 0.05, warp: 0.08 });
-        else direct({ shot: c.hold.shot, dim: lerp(0.3, 0.52, range(l, 0.68, 0.82)), zoom: lerp(1.0, 1.1, range(l, 0.58, 1)), warp: 0.06 });
+        // The hold is the kiosk film itself, so it gets a little more dim behind the title.
+        else direct({ shot: c.hold.shot, dim: lerp(0.38, 0.56, range(l, 0.68, 0.82)), zoom: lerp(1.0, 1.1, range(l, 0.58, 1)), warp: 0.06 });
         showItem(el, montage && l > 0 ? i : -1, true);
         el.classList.toggle('is-hold', !montage);
         hapticOnChange('scale-open', range(p, 0.05, window.innerHeight / el.offsetHeight) > 0.5 ? 1 : -1, Haptic.rise);
@@ -252,134 +254,510 @@ function Scale() {
 }
 
 /* ======================================================================
-   3.5 · Work categories carousel — horizontal scroll with arrow nav.
-   Shows every category of work as a card. Click goes to /work?c=id.
-   Sits between Scale and Reels so the visitor sees the full breadth
-   right after the big-room montage.
+   Player: a full film or reel with sound, in a modal over the page. The
+   Drive iframe only exists while it is open, so closing stops playback.
+   Used by the corporate wall and the reels.
    ====================================================================== */
 
-const CAT_SHOTS: Record<string, number> = {
-  brand: 2, event: 3, australia: 10, stage: 11,
-  music: 13, film: 0, tv: 14, culture: 8, sport: 5, tech: 4, launch: 2,
-};
+type PlayerFilm = { drive: string; title: string; tag: string; client?: string; runtime?: string; portrait?: boolean; href?: string };
 
-function WorkCategories() {
-  const c = story.folders;
-  const track = useRef<HTMLDivElement>(null);
-  const [canLeft, setCanLeft] = useState(false);
-  const [canRight, setCanRight] = useState(true);
-  const cats = categories.filter(cat => cat.id !== 'all' && cat.id !== 'testimonial');
+function Player({ film, onClose }: { film: PlayerFilm | null; onClose: () => void }) {
+  const l = story.player;
+  const dialog = useRef<HTMLDialogElement>(null);
 
-  const checkScroll = () => {
-    const el = track.current;
+  useEffect(() => {
+    const d = dialog.current;
+    if (!d) return;
+    if (film && !d.open) {
+      d.showModal();
+      pauseScroll(true);
+    }
+    if (!film && d.open) d.close();
+  }, [film]);
+
+  return (
+    <dialog
+      ref={dialog}
+      className="player"
+      aria-label={film ? `${film.title}, ${film.tag}` : l.label}
+      onClose={() => {
+        pauseScroll(false);
+        onClose();
+      }}
+      onClick={(e) => {
+        // A click on the backdrop (the dialog box itself) closes it.
+        if (e.target === e.currentTarget) onClose();
+      }}
+      data-lenis-prevent
+    >
+      {film ? (
+        <div className={`player__screen${film.portrait ? ' is-portrait' : ''}`}>
+          <div className="player__frame">
+            <iframe
+              src={`https://drive.google.com/file/d/${film.drive}/preview`}
+              title={`${film.title}, ${film.tag}`}
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+          <div className="player__bar">
+            <div className="player__info">
+              <span className="player__tag">{film.runtime ? `${film.tag} · ${film.runtime}` : film.tag}</span>
+              <span className="player__title">{film.title}</span>
+              {film.client ? <span className="player__client">{film.client}</span> : null}
+            </div>
+            <div className="player__links">
+              {film.href ? (
+                <Link href={film.href} onClick={onClose}>
+                  {l.caseStudy} <span aria-hidden="true">→</span>
+                </Link>
+              ) : null}
+              <a href={`https://drive.google.com/file/d/${film.drive}/view`} target="_blank" rel="noreferrer">
+                {l.openDrive} <span aria-hidden="true">↗</span>
+              </a>
+              <button type="button" className="player__close" onClick={onClose}>
+                {l.close} <span aria-hidden="true">✕</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </dialog>
+  );
+}
+
+/** Line icons for the reel viewer, 24px grid. */
+function Ico({ children, filled = false }: { children: ReactNode; filled?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {children}
+    </svg>
+  );
+}
+
+/* ======================================================================
+   3.2 · Corporate: the commercial side, so a recruiter sees it on the
+   home page. Each pillar lists real projects, linked to their case study.
+   ====================================================================== */
+
+type CorpFilm = (typeof story.corporate.films)[number];
+
+function Corporate() {
+  const c = story.corporate;
+  const wall = useRef<HTMLDivElement>(null);
+  const [film, setFilm] = useState<CorpFilm | null>(null);
+
+  // The loops play only while the wall is on screen. They stay on the poster
+  // under reduced motion or Save-Data, and start on hover there instead.
+  useEffect(() => {
+    const el = wall.current;
     if (!el) return;
-    setCanLeft(el.scrollLeft > 8);
-    setCanRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 8);
+    const vids = [...el.querySelectorAll<HTMLVideoElement>('video')];
+    const still =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+    el.classList.toggle('is-still', still);
+    if (still) return;
+    const load = (v: HTMLVideoElement) => {
+      if (!v.src && v.dataset.src) v.src = v.dataset.src;
+    };
+    const io = new IntersectionObserver(
+      ([e]) =>
+        vids.forEach((v) => {
+          if (e.isIntersecting) {
+            load(v);
+            v.muted = true;
+            v.play().catch(() => undefined);
+          } else v.pause();
+        }),
+      { threshold: 0.2 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const hoverPlay = (v: HTMLVideoElement | null) => {
+    if (!v || !wall.current?.classList.contains('is-still')) return;
+    if (!v.src && v.dataset.src) v.src = v.dataset.src;
+    v.play().catch(() => undefined);
+  };
+  const hoverStop = (v: HTMLVideoElement | null) => {
+    if (v && wall.current?.classList.contains('is-still')) v.pause();
   };
 
-  const scroll = (dir: 'left' | 'right') => {
-    const el = track.current;
-    if (!el) return;
-    const card = el.querySelector<HTMLElement>('.wcat__card');
-    const step = card ? card.offsetWidth + 16 : 300;
-    el.scrollBy({ left: dir === 'right' ? step * 2 : -step * 2, behavior: 'smooth' });
-  };
+  const tile = (f: CorpFilm, i: number) => (
+    <button
+      key={f.asset}
+      type="button"
+      className={`corp__tile corp__tile--${f.area}${f.portrait ? ' is-portrait' : ''} rv rv--fade`}
+      data-at={0}
+      style={{ '--d': `${200 + i * 60}ms` } as CSSProperties}
+      onClick={() => {
+        buzz(Haptic.step, { gesture: true });
+        setFilm(f);
+      }}
+      onMouseEnter={(e) => hoverPlay(e.currentTarget.querySelector('video'))}
+      onMouseLeave={(e) => hoverStop(e.currentTarget.querySelector('video'))}
+      aria-label={`${c.watch}: ${f.title}, ${f.tag}, ${f.runtime}`}
+    >
+      <video
+        className="corp__vid"
+        data-src={`/corporate/${f.asset}.mp4`}
+        poster={`/corporate/${f.asset}.jpg`}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-hidden="true"
+        tabIndex={-1}
+      />
+      <span className="corp__shade" aria-hidden="true" />
+      <span className="corp__meta">
+        <span className="corp__tag">{f.tag}</span>
+        <span className="corp__title">{f.title}</span>
+        <span className="corp__client">{f.client}</span>
+      </span>
+      <span className="corp__play" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor"><path d="M6 4l12 6-12 6V4z" /></svg>
+        <span className="corp__watch">{c.watch}</span>
+        <span className="corp__rt">{f.runtime}</span>
+      </span>
+    </button>
+  );
 
   return (
     <Chapter
       name={c.chapter}
       length={1}
-      drive={(_p, _l) => { direct({ shot: 3, win: 0, dim: 0, zoom: 1 }); }}
-      className="ch--wcat ch--plain"
+      drive={(_p, _l) => { direct({ shot: 4, win: 0, dim: 0, zoom: 1 }); }}
+      className="ch--corp ch--plain"
     >
-      <div className="wcat">
-        <header className="wcat__head">
-          <span className="kicker">{c.kicker}</span>
-          <div className="wcat__nav">
-            <button className={`wcat__arrow${!canLeft ? ' is-off' : ''}`} onClick={() => scroll('left')} aria-label="Scroll left">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9l5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            </button>
-            <button className={`wcat__arrow${!canRight ? ' is-off' : ''}`} onClick={() => scroll('right')} aria-label="Scroll right">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 4l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            </button>
+      <div className="corp">
+        <header className="corp__head">
+          <div className="corp__intro">
+            <span className="kicker rv rv--fade" data-at={0}>{c.kicker}</span>
+            <Lines lines={[c.headline]} className="title title--lg corp__hed" at={0} />
+          </div>
+          <div className="corp__aside rv rv--fade" data-at={0} style={{ '--d': '160ms' } as CSSProperties}>
+            <p className="corp__sub">{c.sub}</p>
+            <div className="corp__foot">
+              <a className="work-cta" href={c.hire.href}>
+                {c.hire.label} <span aria-hidden="true">↗</span>
+              </a>
+              <Link className="corp__more" href={c.more.href}>
+                {c.more.label} <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <p className="corp__hint">
+              <span className="dot dot--live" /> {c.hint}
+            </p>
           </div>
         </header>
 
-        <div className="wcat__track" ref={track} onScroll={checkScroll}>
-          {cats.map((cat) => {
-            const inside = projects.filter(p => p.cats.includes(cat.id as Category));
-            const img = inside[0]?.image ?? storyShots[0];
-            const shot = CAT_SHOTS[cat.id] ?? 0;
-            return (
-              <Link
-                key={cat.id}
-                href={`/work?c=${cat.id}`}
-                className="wcat__card"
-                onMouseEnter={() => Object.assign(director, { shot, dim: 0.5, focus: 0.08, warp: 0.06, burn: 0 })}
-                onMouseLeave={() => Object.assign(director, { dim: 0.82, focus: 0.5 })}
-                onClick={() => buzz(Haptic.step, { gesture: true })}
-              >
-                <div className="wcat__img" style={{ backgroundImage: `url(${img})` }} />
-                <div className="wcat__body">
-                  <span className="wcat__count">{String(inside.length).padStart(2, '0')}</span>
-                  <span className="wcat__name">{cat.label}</span>
-                  <span className="wcat__note">{cat.note}</span>
-                  <span className="wcat__go" aria-hidden="true">→</span>
-                </div>
-              </Link>
-            );
-          })}
+        <div className="corp__wall" ref={wall}>
+          {c.films.slice(0, 1).map((f) => tile(f, 0))}
+          <div className="corp__rest">{c.films.slice(1).map((f, i) => tile(f, i + 1))}</div>
         </div>
 
-        <div className="wcat__foot">
-          <Link href="/work" className="work-cta">
-            {c.cta.label} <span aria-hidden="true">→</span>
-          </Link>
-        </div>
+        <Player film={film} onClose={() => setFilm(null)} />
+
       </div>
     </Chapter>
   );
 }
 
+/** The part of the chapter's pinned scroll the reels use. */
+const REEL_IN = 0.03;
+const REEL_OUT = 0.97;
 
+/* ======================================================================
+   3.3 · Reels, scrolled like Instagram. One reel fills the phone; scrolling
+   the page swipes up to the next, which starts from its first frame. Sound
+   is off until the visitor asks for it, then stays on from reel to reel.
+   ====================================================================== */
 
 function Reels() {
   const c = story.reels;
+  const n = c.items.length;
+  const phone = useRef<HTMLDivElement>(null);
+  const section = useRef<HTMLElement | null>(null);
+  const vids = useRef<HTMLVideoElement[]>([]);
+  const at = useRef(-1);
+  const sound = useRef(false);
+  const seen = useRef(false);
+  const still = useRef(false);
+  const [cur, setCur] = useState(0);
+  const [muted, setMuted] = useState(true);
+  const [liked, setLiked] = useState<number[]>([]);
+  const [flash, setFlash] = useState(0);
+  const [film, setFilm] = useState<PlayerFilm | null>(null);
+
+  // Play the reel on screen from its first frame; keep its neighbours loaded.
+  const play = (i: number) => {
+    vids.current.forEach((v, k) => {
+      if (Math.abs(k - i) <= 1 && !v.src && v.dataset.src) v.src = v.dataset.src;
+      if (k !== i || !seen.current || still.current) {
+        if (!v.paused) v.pause();
+        return;
+      }
+      if (!v.paused) return;
+      v.currentTime = 0;
+      v.muted = !sound.current;
+      v.play().catch((err: unknown) => {
+        // Scrolled on before it started (AbortError): leave it paused.
+        if ((err as DOMException)?.name !== 'NotAllowedError' || at.current !== k) return;
+        // Sound before any tap is refused on some browsers: carry on muted.
+        sound.current = false;
+        setMuted(true);
+        v.muted = true;
+        v.play().catch(() => undefined);
+      });
+    });
+  };
+
+  // Reels only play while the phone is on screen. Under reduced motion or
+  // Save-Data they wait on their poster until Sound is pressed.
+  useEffect(() => {
+    const el = phone.current;
+    if (!el) return;
+    vids.current = [...el.querySelectorAll<HTMLVideoElement>('.ig__vid')];
+    still.current =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+    const io = new IntersectionObserver(
+      ([e]) => {
+        seen.current = e.isIntersecting;
+        if (e.isIntersecting) play(Math.max(0, at.current));
+        else vids.current.forEach((v) => v.pause());
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      vids.current.forEach((v) => v.pause());
+    };
+    // `play` only reads refs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const toggleSound = () => {
+    const on = !sound.current;
+    sound.current = on;
+    setMuted(!on);
+    setFlash((f) => f + 1);
+    buzz(Haptic.tick, { gesture: true });
+    const v = vids.current[Math.max(0, at.current)];
+    if (!v) return;
+    if (!v.src && v.dataset.src) v.src = v.dataset.src;
+    v.muted = !on;
+    if (v.paused) v.play().catch(() => undefined);
+  };
+
+  const like = () => {
+    const i = Math.max(0, at.current);
+    setLiked((l) => (l.includes(i) ? l.filter((x) => x !== i) : [...l, i]));
+    buzz(Haptic.success, { gesture: true });
+  };
+
+  const openFull = () => {
+    const r = c.items[Math.max(0, at.current)];
+    vids.current.forEach((v) => v.pause());
+    setFilm({ drive: r.drive, title: r.title, tag: r.sub, runtime: r.runtime, portrait: r.portrait });
+    buzz(Haptic.step, { gesture: true });
+  };
+
+  // Scroll the page to a reel: the middle of its hold on the track.
+  const goTo = (i: number) => {
+    const el = section.current;
+    if (!el) return;
+    const span = el.offsetHeight - window.innerHeight;
+    const local = REEL_IN + (REEL_OUT - REEL_IN) * ((i + 0.3) / n);
+    scrollToTarget(el.getBoundingClientRect().top + window.scrollY + span * local);
+    buzz(Haptic.step, { gesture: true });
+  };
+
+  const isLiked = liked.includes(cur);
+
   return (
     <Chapter
       name={c.chapter}
-      length={1}
-      drive={(_p, _l) => { direct({ shot: 8, win: 0, dim: 0, zoom: 1 }); }}
+      length={1 + n * 0.62}
+      drive={(_p, l, el) => {
+        section.current = el;
+        direct({ shot: 8, win: 0, dim: 0, zoom: 1 });
+        const s = steps(range(l, REEL_IN, REEL_OUT), n, 0.38);
+        setVar(el, '--reel', s.value);
+        if (s.index !== at.current) {
+          at.current = s.index;
+          showItem(el, s.index, true);
+          play(s.index);
+          setCur(s.index);
+          hapticOnChange('reels', s.index, Haptic.step);
+        }
+        const v = vids.current[s.index];
+        setVar(el, '--rt', v && v.duration ? v.currentTime / v.duration : 0, 3);
+      }}
       className="ch--reels ch--plain"
     >
-      <div className="hof">
-        <header className="hof__head">
-          <span className="kicker">{c.kicker}</span>
-          <p className="hof__hed">{c.headline}</p>
-        </header>
-        <div className="hof__grid">
-          {c.items.map((item, i) => (
-            <a
-              key={i}
-              className={`hof__tile hof__tile--${i} hof__tile--${item.size}`}
-              href={item.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <div className="hof__img" style={{ backgroundImage: `url(${item.img})` }} />
-              <div className="hof__overlay">
-                <span className="hof__title">{item.title}</span>
-                <span className="hof__sub">{item.sub}</span>
-              </div>
-              <span className="hof__play" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
-                  <path d="M6 4l12 6-12 6V4z"/>
-                </svg>
-              </span>
-            </a>
+      <div className="ig">
+        <div className="ig__ambient" aria-hidden="true">
+          {c.items.map((r, i) => (
+            <span key={r.asset} data-item={i} style={{ backgroundImage: `url(/reels/${r.asset}.jpg)` }} />
           ))}
         </div>
+
+        <div className="ig__copy">
+          <p className="kicker rv rv--fade" data-at={0}>
+            {c.kicker}
+          </p>
+          <Lines lines={c.title} className="title title--lg ig__hed" at={0} />
+          <p className="body ig__sub rv rv--fade" data-at={0} style={{ '--d': '160ms' } as CSSProperties}>
+            {c.sub}
+          </p>
+          <ol className="ig__list rv rv--fade" data-at={0} style={{ '--d': '260ms' } as CSSProperties}>
+            {c.items.map((r, i) => (
+              <li key={r.asset} className="ig__row" data-item={i}>
+                <button type="button" onClick={() => goTo(i)} aria-current={i === cur ? 'true' : undefined}>
+                  <span className="ig__n">{pad2(i + 1)}</span>
+                  <span className="ig__rt">{r.title}</span>
+                  <span className="ig__rs">{r.sub}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="ig__phone" ref={phone} role="region" aria-label={c.label}>
+          <div className="ig__track">
+            {c.items.map((r, i) => (
+              <article key={r.asset} className="ig__reel" data-item={i} style={{ '--i': i } as CSSProperties} aria-hidden={i !== cur}>
+                <video
+                  className="ig__vid"
+                  data-src={`/reels/${r.asset}.mp4`}
+                  poster={`/reels/${r.asset}.jpg`}
+                  muted
+                  loop
+                  playsInline
+                  preload="none"
+                  tabIndex={-1}
+                  onClick={toggleSound}
+                />
+                <span className="ig__shade" aria-hidden="true" />
+                <div className="ig__cap">
+                  <div className="ig__who">
+                    <span className="ig__avatar" aria-hidden="true">MV</span>
+                    <a className="ig__handle" href={c.profile} target="_blank" rel="noreferrer" tabIndex={i === cur ? 0 : -1}>
+                      {c.handle}
+                    </a>
+                    <a className="ig__follow" href={c.profile} target="_blank" rel="noreferrer" tabIndex={i === cur ? 0 : -1}>
+                      {c.follow}
+                    </a>
+                  </div>
+                  <p className="ig__text">
+                    <b>{r.title}</b> · {r.sub}. {c.editedBy}
+                  </p>
+                  <p className="ig__audio">
+                    <Ico>
+                      <path d="M9 18V5l12-2v13" />
+                      <circle cx="6" cy="18" r="3" />
+                      <circle cx="18" cy="16" r="3" />
+                    </Ico>
+                    <span>
+                      {c.audio} · {r.title}
+                    </span>
+                  </p>
+                </div>
+                <span className="ig__bar" aria-hidden="true">
+                  <i />
+                </span>
+              </article>
+            ))}
+          </div>
+
+          <div className="ig__top" aria-hidden="true">
+            <span className="ig__brand">Reels</span>
+            <span className="ig__kick">{c.short}</span>
+            <span className="ig__count">
+              {pad2(cur + 1)} / {pad2(n)}
+            </span>
+          </div>
+
+          <div className="ig__rail">
+            <button type="button" className={`ig__act ig__act--like${isLiked ? ' is-on' : ''}`} onClick={like} aria-pressed={isLiked} aria-label={c.like}>
+              <Ico filled={isLiked}>
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </Ico>
+              <span>{c.like}</span>
+            </button>
+            <button type="button" className={`ig__act${muted ? '' : ' is-on'}`} onClick={toggleSound} aria-pressed={!muted} aria-label={c.soundOn}>
+              <Ico>
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                {muted ? (
+                  <>
+                    <line x1="23" y1="9" x2="17" y2="15" />
+                    <line x1="17" y1="9" x2="23" y2="15" />
+                  </>
+                ) : (
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+                )}
+              </Ico>
+              <span>{muted ? c.soundOn : c.soundOff}</span>
+            </button>
+            <button type="button" className="ig__act" onClick={openFull} aria-label={`${c.full}: ${c.items[cur].title}`}>
+              <Ico>
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </Ico>
+              <span>{c.full}</span>
+            </button>
+            <span className="ig__disc" aria-hidden="true">
+              MV
+            </span>
+          </div>
+
+          {flash ? (
+            <span key={flash} className="ig__flash" aria-hidden="true">
+              <Ico>
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                {muted ? (
+                  <>
+                    <line x1="23" y1="9" x2="17" y2="15" />
+                    <line x1="17" y1="9" x2="23" y2="15" />
+                  </>
+                ) : (
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+                )}
+              </Ico>
+            </span>
+          ) : null}
+        </div>
+
+        <aside className="ig__side">
+          <span className="ig__big" aria-hidden="true">
+            {pad2(cur + 1)}
+          </span>
+          <span className="ig__of" aria-hidden="true">
+            / {pad2(n)}
+          </span>
+          <span className="ig__hint" aria-hidden="true">
+            {c.hint} <span className="ig__arrow">↓</span>
+          </span>
+          <a className="ig__ig" href={c.profile} target="_blank" rel="noreferrer">
+            {c.followLong} <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
       </div>
+
+      <Player
+        film={film}
+        onClose={() => {
+          setFilm(null);
+          play(Math.max(0, at.current));
+        }}
+      />
     </Chapter>
   );
 }
@@ -443,154 +821,6 @@ function Circle() {
 
       <div className="frame frame--center circle__outro">
         <Lines lines={[c.outro]} className="title title--lg" at={0.92} />
-      </div>
-    </Chapter>
-  );
-}
-
-/* ======================================================================
-   5 · Build: one frame of the event, made in front of you.
-   Everything happens on the full-screen film itself (no artboard):
-   idea -> black and white scout frame with guides -> colour grade ->
-   wordmark -> one crop window morphing through every format -> the night.
-   ====================================================================== */
-
-function Build() {
-  const c = story.build;
-  const total = c.steps.length;
-  const crop = useRef<HTMLDivElement>(null);
-  const fmtLabel = useRef<HTMLSpanElement>(null);
-  const last = useRef({ step: -2, fmt: -1 });
-
-  // Size the crop window for a format: as large as fits 84vw x 70vh.
-  const sizeCrop = (r: number) => {
-    const el = crop.current;
-    if (!el) return;
-    const maxW = window.innerWidth * 0.84;
-    const maxH = window.innerHeight * 0.7;
-    const w = Math.min(maxW, maxH * r);
-    el.style.width = `${Math.round(w)}px`;
-    el.style.height = `${Math.round(w / r)}px`;
-  };
-
-  return (
-    <Chapter
-      name={c.chapter}
-      length={5}
-      drive={(p, l, el) => {
-        const t = range(l, 0.03, 0.92) * total;
-        const step = l <= 0 ? -1 : Math.min(total - 1, Math.floor(t));
-        const sub = t - Math.floor(t);
-        const look = [
-          { dim: 0.94, focus: 1, sat: 0, zoom: 1.16, warp: 0.1 }, // idea: almost black
-          { dim: 0.5, focus: 0.35, sat: 0, zoom: 1.1, warp: 0.06 }, // frame: b&w scout
-          { dim: 0.42, focus: 0.12, sat: 1, zoom: 1.07, warp: 0.06 }, // grade
-          { dim: 0.58, focus: 0, sat: 1, zoom: 1.05, warp: 0.05 }, // mark
-          { dim: 0.32, focus: 0, sat: 1, zoom: 1.03, warp: 0.04 }, // formats
-          { dim: 0.32, focus: 0, sat: 1, zoom: lerp(1.0, 1.08, range(l, 0.9, 1)), warp: 0.1 }, // night
-        ][Math.max(0, step)];
-        direct({ shot: enterShot(el, p, 8, 9), burn: 1, ...look });
-
-        // Formats: the crop window steps through ratios within its slot.
-        const fmt = step === 4 ? Math.min(c.formats.length - 1, Math.floor(sub * c.formats.length)) : step > 4 ? -2 : -1;
-        if (step !== last.current.step || fmt !== last.current.fmt) {
-          last.current = { step, fmt };
-          showSteps(el, step);
-          showItem(el, step, step >= 0);
-          // A step for each stage of the making, a tick per format, a flourish for the night.
-          hapticOnChange('build-step', step, step >= total - 1 ? Haptic.success : Haptic.step);
-          hapticOnChange('build-fmt', fmt, Haptic.tick);
-          el.classList.toggle('is-night', step >= total - 1);
-          el.dataset.step = String(step);
-          if (fmt >= 0) {
-            sizeCrop(c.formats[fmt].r);
-            if (fmtLabel.current) fmtLabel.current.textContent = `${c.formats[fmt].k} · ${c.formats[fmt].note}`;
-          } else if (fmt === -2) {
-            // Night: the window opens to the whole screen.
-            if (crop.current) {
-              crop.current.style.width = `${window.innerWidth + 4}px`;
-              crop.current.style.height = `${window.innerHeight + 4}px`;
-            }
-          } else sizeCrop(c.formats[0].r);
-        }
-      }}
-      className="ch--build"
-    >
-      {/* Step rail: where we are in the making. */}
-      <div className="mk__rail rv rv--fade" data-at={0} data-out={0.9}>
-        <span className="kicker">{c.kicker}</span>
-        <ol className="mk__steps">
-          {c.steps.map((s, i) => (
-            <li key={s.k} className="mk__step" data-item={i}>
-              <span className="mk__n">{pad2(i + 1)}</span>
-              <span className="mk__k">{s.k}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      {/* 0 · Idea: one sentence in the dark. */}
-      <p className="mk__brief" data-step={0} data-until={1}>
-        <span className="mk__over">The brief</span>
-        <span className="mk__line">“{c.brief}”</span>
-      </p>
-
-      {/* 1 · Frame: thirds, centre mark and letterbox bars over the b&w scout. */}
-      <div className="mk__guides" data-step={1} data-until={4} aria-hidden="true">
-        <span className="mk__bar mk__bar--t" />
-        <span className="mk__bar mk__bar--b" />
-        <i className="mk__v" style={{ left: '33.333%' }} />
-        <i className="mk__v" style={{ left: '66.666%' }} />
-        <i className="mk__h" style={{ top: '33.333%' }} />
-        <i className="mk__h" style={{ top: '66.666%' }} />
-        <b className="mk__plus" />
-        <span className="mk__tc">A001 · C014 · 25 fps · scout</span>
-      </div>
-
-      {/* 2 · Grade: the palette as grading chips. */}
-      <ul className="mk__grade" data-step={2} data-until={3}>
-        {c.palette.map((s, i) => (
-          <li key={s.hex} style={{ '--i': i } as CSSProperties}>
-            <span className="mk__chip" style={{ background: s.hex }} />
-            <span className="mk__chip-k">{s.name}</span>
-            <span className="mk__chip-v">{s.hex}</span>
-          </li>
-        ))}
-      </ul>
-
-      {/* 3 · Mark: the wordmark lands on the frame. */}
-      <div className="mk__mark" data-step={3} data-until={5} aria-hidden="true">
-        <span className="mk__word">{c.wordmark}</span>
-        <span className="mk__tag">{c.tagline}</span>
-      </div>
-
-      {/* 4 · Formats: one window morphing over the same shot. */}
-      <div className="mk__crop" ref={crop} data-step={4} aria-hidden="true">
-        <span className="mk__corner mk__corner--tl" />
-        <span className="mk__corner mk__corner--tr" />
-        <span className="mk__corner mk__corner--bl" />
-        <span className="mk__corner mk__corner--br" />
-        <span className="mk__fmt" ref={fmtLabel} />
-      </div>
-
-      {/* Caption for the current step, bottom left. */}
-      <ol className="mk__captions">
-        {c.steps.slice(0, -1).map((s, i) => (
-          <li key={s.k} className="mk__cap" data-item={i}>
-            {s.v}
-          </li>
-        ))}
-      </ol>
-
-      {/* 5 · Night. */}
-      <div className="frame frame--bl build__night">
-        <Lines lines={[c.steps[total - 1].v]} className="title title--xl" at={0.84} />
-        <p className="lead rv rv--fade" data-at={0.87}>
-          {c.after}
-        </p>
-        <Link className="work-cta rv rv--fade" data-at={0.9} href={c.cta.href}>
-          {c.cta.label} <span aria-hidden="true">→</span>
-        </Link>
       </div>
     </Chapter>
   );
@@ -951,10 +1181,9 @@ export function Story() {
       <Imdb />
       <Cut />
       <Scale />
-      <WorkCategories />
+      <Corporate />
       <Reels />
       <Circle />
-      <Build />
       <Cross />
       <Stage />
       <Self />

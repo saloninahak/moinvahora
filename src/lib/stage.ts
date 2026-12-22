@@ -4,6 +4,10 @@
  * noise field with a film-burn edge, plus liquid warp, a cursor lens,
  * sound ripples, analog static, scroll-speed chromatic split, a colour
  * grade, grain and vignette. Plain WebGL 1, no dependencies.
+ *
+ * A shot ending in .mp4 is a clip: a muted loop whose frames stream into its
+ * texture while it is on screen. Until the first frame arrives (and under
+ * reduced motion) it shows the .jpg poster with the same name.
  */
 import { director, type Direction } from './director';
 
@@ -184,6 +188,14 @@ void main() {
 
 type Tex = { tex: WebGLTexture; w: number; h: number };
 
+const CLIP = /\.(mp4|webm)$/i;
+
+/**
+ * A moving shot. `t`: media time of the frame last uploaded; `up`: when
+ * (ms); `idle`: seconds off screen; `wait`: seconds before retrying a refused play().
+ */
+type Clip = { el: HTMLVideoElement; tex: WebGLTexture; w: number; h: number; t: number; up: number; live: boolean; idle: number; wait: number };
+
 const UNIFORMS = [
   'uA', 'uB', 'uSizeA', 'uSizeB', 'uRes', 'uMouse', 'uHover', 'uMix', 'uTime',
   'uStatic', 'uWarp', 'uPulse', 'uVel', 'uDim', 'uZoom', 'uFade', 'uFocus', 'uBurn', 'uSat',
@@ -193,6 +205,8 @@ export class Stage {
   private gl: WebGLRenderingContext;
   private u = {} as Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
   private textures: (Tex | null)[];
+  private clips: (Clip | null)[];
+  private warmed = false;
   private blank: Tex;
   private live: Direction = { ...director };
   private mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, hover: 0, thover: 0 };
@@ -233,13 +247,15 @@ export class Stage {
 
     this.blank = this.upload(null);
     this.textures = srcs.map(() => null);
+    this.clips = srcs.map((src) => (CLIP.test(src) && !still ? this.clip(src) : null));
     srcs.forEach((src, i) => {
       const img = new Image();
       img.decoding = 'async';
       img.onload = () => {
-        this.textures[i] = this.upload(img);
+        // A clip keeps its poster only until its first frame streams in.
+        if (!this.clips[i]?.live) this.textures[i] = this.upload(img);
       };
-      img.src = src;
+      img.src = CLIP.test(src) ? src.replace(CLIP, '.jpg') : src;
     });
 
     this.ro = new ResizeObserver(() => this.resize());
@@ -275,6 +291,84 @@ export class Stage {
     }
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([8, 10, 12]));
     return { tex, w: 1, h: 1 };
+  }
+
+  /** A muted, looping video that loads only when warm() asks for it. */
+  private clip(src: string): Clip {
+    const el = document.createElement('video');
+    el.muted = true;
+    el.defaultMuted = true;
+    el.loop = true;
+    el.playsInline = true;
+    el.setAttribute('playsinline', '');
+    el.setAttribute('aria-hidden', 'true');
+    el.preload = 'none';
+    el.src = src;
+    // In the page but out of sight: some mobile browsers won't play a detached video.
+    el.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
+    document.body.appendChild(el);
+    return { el, tex: this.upload(null).tex, w: 1, h: 1, t: -1, up: 0, live: false, idle: 0, wait: 0 };
+  }
+
+  /** Start fetching the clips once the visitor scrolls past the first screen. */
+  private warm() {
+    if (this.warmed || window.scrollY < window.innerHeight * 0.5) return;
+    this.warmed = true;
+    for (const c of this.clips) {
+      if (!c) continue;
+      c.el.preload = 'auto';
+      c.el.load();
+    }
+  }
+
+  /** Play the clips on screen and upload their newest frame; rest the others. */
+  private stream(dt: number, ia: number, ib: number, mix: number) {
+    const gl = this.gl;
+    this.clips.forEach((c, i) => {
+      if (!c) return;
+      const on = (i === ia && mix < 0.999) || (i === ib && mix > 0.001);
+      if (!on) {
+        // A short grace period, so a montage passing through doesn't stutter it.
+        if (!c.el.paused && (c.idle += dt) > 0.6) c.el.pause();
+        return;
+      }
+      c.idle = 0;
+      if (c.el.paused && (c.wait -= dt) <= 0) {
+        c.el.play().catch(() => {
+          // Refused (e.g. low-power mode): show the poster, try again later.
+          c.wait = 2;
+        });
+      }
+      // Upload when the picture has moved on, at most 30 times a second.
+      // (Frame callbacks don't fire for a video that isn't in the page in every browser.)
+      const now = performance.now();
+      if (c.el.readyState < 2 || c.el.currentTime === c.t || now - c.up < 32) return;
+      c.t = c.el.currentTime;
+      c.up = now;
+      const w = c.el.videoWidth;
+      const h = c.el.videoHeight;
+      if (!w || !h) return;
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, c.tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      if (w !== c.w || h !== c.h) {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c.el);
+        c.w = w;
+        c.h = h;
+        const poster = this.textures[i];
+        if (poster && poster.tex !== c.tex) gl.deleteTexture(poster.tex);
+        this.textures[i] = { tex: c.tex, w, h };
+        c.live = true;
+      } else {
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGB, gl.UNSIGNED_BYTE, c.el);
+      }
+    });
+  }
+
+  /** The film window is closed and nothing renders: let the clips rest. */
+  sleep() {
+    this.warm();
+    for (const c of this.clips) if (c && !c.el.paused) c.el.pause();
   }
 
   private resize() {
@@ -351,6 +445,8 @@ export class Stage {
       this.pair.a = this.pair.b = Math.round(s);
       this.pair.t = 1;
     }
+    this.warm();
+    this.stream(dt, ia, ib, mix);
     const a = this.textures[ia] ?? this.blank;
     const b = this.textures[ib] ?? this.blank;
 
@@ -381,6 +477,13 @@ export class Stage {
   }
 
   destroy() {
+    for (const c of this.clips) {
+      if (!c) continue;
+      c.el.pause();
+      c.el.removeAttribute('src');
+      c.el.load();
+      c.el.remove();
+    }
     this.ro.disconnect();
     window.removeEventListener('pointermove', this.onPointer);
     document.removeEventListener('pointerleave', this.onLeave);

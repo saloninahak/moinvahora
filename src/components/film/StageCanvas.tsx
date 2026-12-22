@@ -76,8 +76,9 @@ export function StageCanvas({
         html.classList.toggle('film-on', w > 0.02);
         lastClip = clip;
       }
-      // Fully closed: nothing to show, skip the GPU work.
+      // Fully closed: nothing to show, skip the GPU work (and pause any clip).
       if (w > 0.001) stage?.render(dt);
+      else stage?.sleep();
     };
     gsap.ticker.add(loop);
 

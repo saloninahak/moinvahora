@@ -4,15 +4,16 @@
  * The USP is versatility: Moin moves between worlds that don't usually share
  * a single creative — live sport, Sufi theatre, tech product films, brand
  * campaigns, documentary, music. The story shows that range with evidence,
- * not claims. Rangtaali is one proof point, not the main act.
+ * not claims. Corporate and product work leads, for recruiters.
  *
  * Section order:
  *   1  Hero    who he is — the range in four words
  *   1b IMDb    on the record
  *   2  Cut     where the discipline comes from: the news desk
- *   3  Scale   the rooms — ICC final, BMW, GFF, INBL, Gujarat Tourism
+ *   3  Scale   the rooms — Mitrac C7, BMW, GFF, INBL, Gujarat Tourism
+ *   3b Corporate  product, SaaS, launches; hire button
+ *   3c Reels   workshop, kids and artist reels
  *   4  Range   the breadth: five different kinds of work, five real projects
- *   5  Build   how he works: concept to delivery on one brand (Rangtaali)
  *   6  Cross   Australia
  *   7  Stage   the artists
  *   8  Moin    the person
@@ -37,13 +38,14 @@ export const storyShots = [
   '/images/project-youforia.jpg',      // 14 stage
   '/images/portrait.jpg',              // 15 Moin
   '/images/svc-event-coverage.jpg',    // 16 contact
+  '/corporate/mitrac-c7-bg.mp4',       // 17 Mitrac C7 kiosk film, a moving shot (poster: the .jpg beside it)
 ] as const;
 
 export const story = {
   meta: {
     title: 'Moin Vahora · Editor, creative lead, Ahmedabad.',
     description:
-      'From a World Cup final to a Sufi stage, from product films to brand campaigns — Moin Vahora edits, directs and leads creative across every format, in India and Australia.',
+      'Product films, SaaS demos and launch coverage for tech companies, plus brand campaigns, workshops and Sufi stage work. Moin Vahora edits, directs and leads creative, in India and Australia.',
   },
 
   hud: { name: 'Moin Vahora', primary: { label: 'All work', href: '/work' }, contact: 'Contact' },
@@ -77,14 +79,14 @@ export const story = {
 
   loader: {
     frames: [
-      { src: '/images/project-icc.jpg',          label: 'ICC T20 Final' },
+      { src: '/images/project-mfs210.jpg',        label: 'Mitrac C7' },
       { src: '/images/project-bmw.jpg',           label: 'BMW' },
       { src: '/images/project-bulleh-shah.jpg',   label: 'Bulleh Shah Project' },
       { src: '/images/project-gff.jpg',           label: 'Global Fintech Fest' },
       { src: '/images/project-mfs210.jpg',        label: 'MFS210' },
       { src: '/images/project-aishwarya.jpg',     label: 'Rafinaama' },
       { src: '/images/project-inbl.jpg',          label: 'INBL' },
-      { src: '/images/project-rangtaali.jpg',     label: 'Rangtaali' },
+      { src: '/images/svc-event-coverage.jpg',    label: 'Kids Workshop' },
       { src: '/images/project-ishq-sufiyana.jpg', label: 'Ishq Sufiyana' },
       { src: '/images/project-youforia.jpg',      label: 'Youforia' },
       { src: '/images/project-mitras.jpg',        label: 'Australia' },
@@ -105,8 +107,8 @@ export const story = {
       { w: 'Brands.',       img: '/images/project-bmw.jpg',           of: 'BMW' },
       { w: 'Films.',        img: '/images/hero-cinema.jpg',           of: 'Hellaro documentary' },
       { w: 'Stages.',       img: '/images/project-aishwarya.jpg',     of: 'Rafinaama' },
-      { w: 'Campaigns.',    img: '/images/project-rangtaali.jpg',     of: 'Rangtaali' },
-      { w: 'Moments.',      img: '/images/project-icc.jpg',           of: 'ICC T20 World Cup Final' },
+      { w: 'Products.',     img: '/images/project-mfs210.jpg',        of: 'MFS210 \u00b7 Mantra Softech' },
+      { w: 'Moments.',      img: '/images/project-gff.jpg',           of: 'Global Fintech Fest' },
     ],
     sub: 'Nine years. One discipline: make it land. The brief, the frame, the cut \u2014 whatever it takes.',
     imdb: { badge: 'IMDb', label: 'Featured on IMDb', cta: 'View credits', href: 'https://www.imdb.com/name/nm11477653/' },
@@ -117,10 +119,10 @@ export const story = {
       list: [
         { role: 'Creative Head', what: 'Rafinaama \u00b7 50+ artists on stage' },
         { role: 'Creative Associate & Team Lead', what: 'Mantra Softech' },
-        { role: 'Brand & campaign, four editions', what: 'Rangtaali \u00b7 Melbourne' },
+        { role: 'Product & kiosk films', what: 'Mitrac C7 \u00b7 MACTRA \u00b7 SaaS demos' },
         { role: 'Chief Editor', what: 'Iktara' },
         { role: 'Launch films', what: 'BMW iX \u00b7 MFS210' },
-        { role: 'Coverage', what: 'ICC Men\u2019s T20 World Cup Final' },
+        { role: 'Event coverage', what: 'Global Fintech Fest \u00b7 BMW' },
         { role: 'Documentary', what: 'Hellaro \u00b7 National Award film' },
         { role: 'Content & concept', what: 'Navshakti Navratri' },
       ],
@@ -165,7 +167,7 @@ export const story = {
   /* 3 · Scale --------------------------------------------------------------- */
   scale: {
     chapter: 'Scale',
-    kicker: 'From the edit suite to the stadium',
+    kicker: 'From the edit suite to the launch',
     reel: [
       { title: 'BMW',              note: 'Launch event \u00b7 campaign films',          shot: 2 },
       { title: 'Rafinaama',        note: '50+ artists \u00b7 Mohd Rafi centenary',      shot: 12 },
@@ -173,93 +175,103 @@ export const story = {
       { title: 'AIIM',             note: 'All India Influence Meet \u00b7 New Delhi',   shot: 3 },
       { title: 'Hellaro',          note: 'National Award film \u00b7 documentary',      shot: 0 },
       { title: 'Gujarat Tourism',  note: 'Madhavpur Melo \u00b7 Vibrant Gujarat',       shot: 6 },
-      { title: 'Rangtaali',        note: 'Four editions \u00b7 Melbourne, Australia',   shot: 9 },
+      { title: 'Mitrac C7',        note: 'Kiosk product film \u00b7 Mantra Softech',    shot: 17 },
       { title: 'INBL',             note: 'Indian National Basketball League \u00b7 2022', shot: 5 },
       { title: 'Bulleh Shah Project', note: 'Abhivyakti \u00b7 Sufi theatre \u00b7 2025', shot: 12 },
       { title: 'Global Fintech Fest', note: 'Jio World Centre, Mumbai \u00b7 2025',    shot: 3 },
     ],
     hold: {
-      title: 'ICC Men\u2019s T20 World Cup Final',
-      note: 'For Gujarat Police \u00b7 Narendra Modi Stadium \u00b7 2026',
-      shot: 7,
+      title: 'Mitrac C7 kiosk',
+      note: 'Product film \u00b7 Mantra Softech \u00b7 2025',
+      shot: 17,
     },
-    after: 'Live, on the day, with no second take.',
+    after: 'Product films, launches and live coverage, made to land.',
   },
 
-  /* 4 \u00b7 Circle \u2014 repurposed as Range: five worlds, one person ----------- */
-    /* 3.5 · Reels: hall-of-fame bento grid --------------------------------- */
+  /* Player: a full film or reel with sound, over the page --------------- */
+  player: { label: 'Film player', openDrive: 'Open in Google Drive', caseStudy: 'Case study', close: 'Close' },
+
+  /* 3.2 · Corporate: the commercial side, for recruiters and companies ---- */
+  corporate: {
+    chapter: 'Corporate',
+    kicker: 'Corporate & commercial \u00b7 Mantra Softech, 2024 \u2013 now',
+    headline: 'Product films, SaaS demos and launches.',
+    sub: 'Concept, shoot, edit and motion for a biometrics and AI company: kiosks, scanners, software and the events that launch them.',
+    hint: 'Tap any film to watch it in full',
+    /**
+     * The video wall. `asset` names the muted highlight loop and poster in
+     * /public/corporate (cut from the full film with ffmpeg); `drive` is the
+     * full film in the work drive, played in the lightbox. `area` places the
+     * tile in the desktop bento grid (see .corp__wall in globals.css).
+     */
+    films: [
+      { asset: 'mitrac-c7',    area: 'f', title: 'Mitrac C7 kiosk',         tag: 'Kiosk product film',     client: 'Mantra AeroTech',        runtime: '2:34', portrait: false, drive: '1OjYPMOwr1mUhGG4sOu5IImnaBKRPzHET', href: '/work/mitrac-c7' },
+      { asset: 'mfs210',       area: 'a', title: 'MFS210',                  tag: 'Product launch \u00b7 vertical', client: 'Mantra Softech',  runtime: '1:02', portrait: true,  drive: '1pXtedu5JFgRQA0UZ2H4ycFzUMutvsV7e', href: '/work/mfs210' },
+      { asset: 'm0183',        area: 'b', title: 'M0183',                   tag: 'Device film \u00b7 vertical',    client: 'Mantra Softech',  runtime: '0:36', portrait: true,  drive: '1DdDR-d8M1eA0_FUI9MufBMGRdF0kjKge', href: '' },
+      { asset: 'konsign',      area: 's', title: 'Konsign',                 tag: 'SaaS demo',              client: 'E-signature software',   runtime: '1:53', portrait: false, drive: '1iXW6-qmHLAmzw0jpyMAf5AkrVjkdugzb', href: '/work/kondesk-konsign-konze' },
+      { asset: 'mikshi',       area: 'k', title: 'Mikshi AI',               tag: 'AI SaaS pre-launch',     client: 'Video analytics',        runtime: '0:43', portrait: false, drive: '1kqWvNAr8OTkINNYZ_vULRWzYJeMkpn87', href: '/work/pain-point-mikshi' },
+      { asset: 'mectra',       area: 'p', title: 'MECTRA',                  tag: 'Plant & brand film',     client: 'Manufacturing',          runtime: '0:49', portrait: false, drive: '1xNxu8KFYzACBglOr2LG4OpfNUMyRXApO', href: '' },
+      { asset: 'gff',          area: 'g', title: 'Global Fintech Fest',     tag: 'Expo coverage',          client: 'Jio World Centre, 2025', runtime: '1:32', portrait: false, drive: '1R-su6ihEsnq-li9fLoTcFC_FTvdplQpL', href: '/work/global-fintech-fest-2025' },
+      { asset: 'medo-31',      area: 'm', title: 'Medo 31',                 tag: 'Biometric product film', client: 'Mantra Softech',         runtime: '1:09', portrait: false, drive: '1EQiC7djsX5mQkE3qjdH4aOkjDMKP7iRX', href: '' },
+      { asset: 'founders-day', area: 'd', title: 'Founders Day',            tag: 'Company event',          client: 'Mantra Softech',         runtime: '1:20', portrait: false, drive: '1r6obLDoedBMfR3vy4NvgQzWgnI7HjdIh', href: '/work/mantra-softech' },
+    ],
+    watch: 'Watch film',
+    openDrive: 'Open in Google Drive',
+    caseStudy: 'Case study',
+    close: 'Close',
+    hire: {
+      label: 'Hire Moin for corporate video',
+      href: 'mailto:vahoramoin2896@gmail.com?subject=Corporate%20video%20enquiry',
+    },
+    more: { label: 'See all Tech & SaaS work', href: '/work?c=tech' },
+  },
+
+  /* 3.3 \u00b7 Reels: scrolled like Instagram -------------------------------- */
   reels: {
     chapter: 'Reels',
-    kicker: 'Selected reels',
-    headline: 'The work people call him for.',
+    kicker: 'Reels \u00b7 workshops, kids & artists',
+    title: ['Cut for the scroll.'],
+    sub: 'Acting and casting workshops, a kids\u2019 workshop and artist reels he edited, vertical-first. Keep scrolling for the next one.',
+    label: 'Reels edited by Moin Vahora',
+    short: 'Workshops, kids & artists',
+    handle: 'moin_2896',
+    profile: 'https://www.instagram.com/moin_2896/',
+    follow: 'Follow',
+    followLong: 'Follow @moin_2896 on Instagram',
+    editedBy: 'Edited by Moin Vahora.',
+    audio: 'Original audio',
+    like: 'Like',
+    soundOn: 'Sound',
+    soundOff: 'Mute',
+    full: 'Full reel',
+    hint: 'Scroll for the next reel',
+    /**
+     * `asset` names the 12-second clip (with sound) and its poster in
+     * /public/reels, cut from the full reel with ffmpeg. `drive` is the full
+     * reel in the work drive, opened in the player. `portrait: false` means
+     * the full reel is landscape.
+     */
     items: [
-      {
-        title: 'Abhishek Shah',
-        sub: 'Acting & casting workshop',
-        href: 'https://drive.google.com/file/d/1wFcB004TbjXt_5W5ZEe5vLec_aRWNIAR/view?usp=drive_link',
-        img: '/images/svc-cinematography.jpg',
-        size: 'hero',
-      },
-      {
-        title: 'Workshop reel',
-        sub: 'Casting company',
-        href: 'https://drive.google.com/file/d/1CAWVQ1OznM_G7ltf4dcF6nlHOC2gP1OA/view?usp=drive_link',
-        img: '/images/project-bulleh-shah.jpg',
-        size: 'tall',
-      },
-      {
-        title: 'Acting reel',
-        sub: 'Workshop series',
-        href: 'https://drive.google.com/file/d/1AFH2v9uYUCLcvQ5oScVcDgWl1OJRWFAX/view?usp=drive_link',
-        img: '/images/project-ishq-sufiyana.jpg',
-        size: 'tall',
-      },
-      {
-        title: 'Kids Workshop',
-        sub: 'Event film \u00b7 2024',
-        href: 'https://drive.google.com/file/d/1TemijOuuBFVmrpOZUB7a--3aoniQxfwR/view?usp=drive_link',
-        img: '/images/svc-event-coverage.jpg',
-        size: 'wide',
-      },
-      {
-        title: 'Aishwarya Majmudar',
-        sub: 'Campaign reels',
-        href: 'https://drive.google.com/file/d/1wlMper2m5_MBJpxGlpTnPq86Rp9EN2kc/view?usp=drive_link',
-        img: '/images/project-aishwarya.jpg',
-        size: 'normal',
-      },
-      {
-        title: 'Aaditya Gadhvi',
-        sub: 'Artist reel',
-        href: 'https://drive.google.com/file/d/1eZ_orl7N6gXBu4bsGa3PZmQyenuGIAzO/view?usp=drive_link',
-        img: '/images/project-marhaba.jpg',
-        size: 'normal',
-      },
-      {
-        title: 'Ishani Dave',
-        sub: 'Garba highlight',
-        href: 'https://drive.google.com/file/d/1UPDw5_sRbmAu0azv_eto34gP4LIltXts/view?usp=drive_link',
-        img: '/images/project-rangtaali.jpg',
-        size: 'normal',
-      },
-      {
-        title: 'INBL',
-        sub: 'Basketball league reel',
-        href: 'https://drive.google.com/file/d/1PeI0H9Vts7KDkJinMe9RmILPYCRLiUTG/view?usp=drive_link',
-        img: '/images/project-inbl.jpg',
-        size: 'normal',
-      },
+      { asset: 'abhishek-shah',      title: 'Abhishek Shah',      sub: 'Acting & casting workshop',          runtime: '0:59', portrait: true,  drive: '1wFcB004TbjXt_5W5ZEe5vLec_aRWNIAR' },
+      { asset: 'casting-workshop',   title: 'Workshop reel',      sub: 'Abhishek Shah Casting Company',      runtime: '1:04', portrait: true,  drive: '1CAWVQ1OznM_G7ltf4dcF6nlHOC2gP1OA' },
+      { asset: 'acting-reel',        title: 'Acting reel',        sub: 'Workshop series',                    runtime: '0:53', portrait: true,  drive: '1AFH2v9uYUCLcvQ5oScVcDgWl1OJRWFAX' },
+      { asset: 'kids-workshop',      title: 'Kids Workshop',      sub: 'Acting workshop for kids \u00b7 2024', runtime: '1:35', portrait: false, drive: '1TemijOuuBFVmrpOZUB7a--3aoniQxfwR' },
+      { asset: 'aishwarya-majmudar', title: 'Aishwarya Majmudar', sub: 'Concert promo \u00b7 Sydney',          runtime: '0:54', portrait: true,  drive: '1wlMper2m5_MBJpxGlpTnPq86Rp9EN2kc' },
+      { asset: 'aaditya-gadhvi',     title: 'Aaditya Gadhvi',     sub: 'Artist reel',                        runtime: '0:52', portrait: true,  drive: '1eZ_orl7N6gXBu4bsGa3PZmQyenuGIAzO' },
+      { asset: 'ishani-dave',        title: 'Ishani Dave',        sub: 'Tour announcement \u00b7 Canada & U.S.', runtime: '0:42', portrait: true, drive: '1UPDw5_sRbmAu0azv_eto34gP4LIltXts' },
+      { asset: 'inbl',               title: 'INBL',               sub: 'Sponsor announcement reel',          runtime: '0:21', portrait: false, drive: '1PeI0H9Vts7KDkJinMe9RmILPYCRLiUTG' },
     ],
   },
 
-circle: {
+  /* 4 \u00b7 Circle, repurposed as Range: five worlds, one person ------------ */
+  circle: {
     chapter: 'Range',
     intro: 'He doesn\u2019t specialise. That\u2019s the point.',
     stops: [
       {
-        year: '2026',
-        place: 'Live sport',
-        line: 'ICC T20 World Cup Final. Narendra Modi Stadium. 100,000 people. No rehearsal, no second take.',
+        year: '2025',
+        place: 'Product & kiosk',
+        line: 'Mitrac C7. A kiosk product film for Mantra Softech, shot and animated so the hardware reads as premium.',
       },
       {
         year: '2025',
@@ -283,38 +295,6 @@ circle: {
       },
     ],
     outro: 'Same eye. Completely different rooms.',
-  },
-
-  /* 5 \u00b7 Build --------------------------------------------------------------- */
-  build: {
-    chapter: 'Build',
-    kicker: 'Concept to delivery \u00b7 Rangtaali, Australia',
-    title: 'Watch one brand get built.',
-    steps: [
-      { k: 'Brief',   v: 'One sentence from the client.' },
-      { k: 'Concept', v: 'A name, a palette, a feeling.' },
-      { k: 'Frame',   v: 'Find the shot before the shoot.' },
-      { k: 'Grade',   v: 'Give it the colour of the night.' },
-      { k: 'Formats', v: 'One shoot, every screen.' },
-      { k: 'Live',    v: 'Four editions. Still running.' },
-    ],
-    brief: 'Make one night in Melbourne feel like Navratri at home.',
-    palette: [
-      { name: 'Kumkum',       hex: '#C8102E' },
-      { name: 'Marigold',     hex: '#F5A623' },
-      { name: 'Temple night', hex: '#1B1440' },
-      { name: 'Chalk',        hex: '#F3EFE7' },
-    ],
-    wordmark: 'Rangtaali',
-    tagline: 'Navratri \u00b7 Melbourne',
-    formats: [
-      { k: 'Film',   note: '2.39 : 1', r: 2.39 },
-      { k: 'Reel',   note: '9 : 16',   r: 9 / 16 },
-      { k: 'Post',   note: '1 : 1',    r: 1 },
-      { k: 'Banner', note: '3 : 1',    r: 3 },
-    ],
-    after: 'Script, reels, banners, statics and social, for four editions. The whole brand, not just the edit.',
-    cta: { label: 'See the case study', href: '/work/rangtaali-australia' },
   },
 
   /* 6 \u00b7 Cross --------------------------------------------------------------- */

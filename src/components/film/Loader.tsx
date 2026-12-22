@@ -139,7 +139,7 @@ export function Loader({ frames, hero, name }: { frames: readonly Frame[]; hero:
         <div className="loader__cinema-right">
           <span className="loader__cinema-tag">
             From the news desk<br />
-            to the stadium.<br />
+            to the product launch.<br />
             Ahmedabad.
           </span>
         </div>
