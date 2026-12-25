@@ -5,13 +5,14 @@
  * one set-piece that uses the craft it is about:
  *   Hero    calm: who he is and the proof, on the first screen
  *   Cut     the sentence is edited down live as you scroll
- *   Why     "Just a video editor?": the cut strikes "Just"; his path; see the work
+ *   Credits "He's just a video editor.": an end-credits roll where every name is
+ *           his, then Cut's razor lifts "just" out (Why)
  *   Product hard-cut montage that stops on the Mitrac C7 kiosk film (Scale)
  *   Corporate  product, SaaS and launch films, with a hire button
- *   Social  brand management: branding, scripts, content and copy, Rangtaali as proof
+ *   Social  a brand season laid out as an edit timeline; the playhead plays it
  *   Reels   workshop, kids and artist reels
  *   Culture a playbill that scrolls past while the picture breathes to sound (Stage)
- *   Screen  a web series and a song in a widescreen frame
+ *   Screen  a film leader counts down, then opening title cards for each work
  *   Range   a ring of frames that widens one kind of work at a time (Circle)
  *   Cross   live Ahmedabad and Melbourne clocks, a flight line, clients
  *   Moin    focus racks onto the person; his titles
@@ -217,6 +218,7 @@ const CLIP_SHOTS = [2, 3, 5, 7, 8, 9, 11, 12, 14, 4, 10, 13];
 function Scale() {
   const c = story.scale;
   const n = c.reel.length;
+  const [film, setFilm] = useState<PlayerFilm | null>(null);
   return (
     <Chapter
       id="product"
@@ -255,7 +257,26 @@ function Scale() {
         <p className="lead rv rv--fade" data-at={0.74}>
           {c.after}
         </p>
+        {/* The loop behind the title is the film itself: one tap plays all of it, with sound. */}
+        <button
+          type="button"
+          className="scale__watch rv rv--fade"
+          data-at={0.78}
+          onClick={() => {
+            buzz(Haptic.step, { gesture: true });
+            setFilm(c.watch);
+          }}
+        >
+          <span className="scale__watch-i" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M6 4l12 6-12 6V4z" />
+            </svg>
+          </span>
+          {c.watch.label}
+          <span className="scale__watch-rt">{c.watch.runtime}</span>
+        </button>
       </div>
+      <Player film={film} onClose={() => setFilm(null)} />
     </Chapter>
   );
 }
@@ -785,10 +806,10 @@ function Circle() {
       length={3.5}
       drive={(p, l, el) => {
         const s = steps(range(l, 0.06, 0.84), n, 0.35);
-        // After the Screen chapter (a normal page): the film window opens as the
-        // ring scrolls in, on a straight cut to its frame instead of a run of dissolves.
+        // After the Screen chapter's last title card: a straight cut to the ring's
+        // frame as it scrolls in, instead of a run of dissolves through the frames between.
         const enter = range(p, 0.05, window.innerHeight / el.offsetHeight);
-        direct({ shot: 8, cut: enter < 1 ? 1 : 0, win: smooth(enter), focus: 0.75, warp: 0.35, dim: 0.72, zoom: 1.06 });
+        direct({ shot: 8, cut: enter < 1 ? 1 : 0, focus: 0.75, warp: 0.35, dim: 0.72, zoom: 1.06 });
         setVar(el, '--spin', l * 200 - 20, 2);
         setVar(el, '--grow', smooth(s.value / (n - 1)));
         showItem(el, s.index, l > 0.02);
@@ -946,6 +967,8 @@ function Cross() {
 function Stage() {
   const c = story.stage;
   const n = c.bill.length;
+  const act = useRef<HTMLSpanElement>(null);
+  const shown = useRef(-1);
   return (
     <Chapter
       name={c.chapter}
@@ -954,6 +977,12 @@ function Stage() {
         const pos = range(l, 0.24, 0.96) * (n - 1);
         const active = Math.round(pos);
         const intro = l < 0.22;
+        // The programme's act counter follows the row in the light.
+        if (active !== shown.current && act.current) {
+          shown.current = active;
+          act.current.textContent = `${pad2(active + 1)} / ${pad2(n)}`;
+        }
+        el.classList.toggle('is-bill', l >= 0.23);
         // After the reels (a normal page): the film window opens as the section
         // scrolls in, on a straight cut to the stage frame.
         const enter = range(p, 0.05, window.innerHeight / el.offsetHeight);
@@ -973,8 +1002,16 @@ function Stage() {
       }}
       className="ch--stage"
     >
+      {/* The section's name, hollow and huge behind the playbill. */}
+      <span className="stage__ghost" aria-hidden="true">
+        {c.ghost}
+      </span>
       <p className="kicker stage__kicker rv rv--fade" data-at={0}>
         {c.kicker}
+      </p>
+      <p className="stage__act rv rv--fade" data-at={0.23} aria-hidden="true">
+        <span className="stage__act-k">{c.act}</span>
+        <span ref={act}>01 / {pad2(n)}</span>
       </p>
       <div className="frame frame--center stage__verse">
         <Lines lines={c.headline} as="h2" className="verse verse--stage" at={0} out={0.21} />
