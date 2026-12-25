@@ -1330,10 +1330,19 @@ main {
   transform: rotateZ(var(--a)) translateY(calc(var(--r) * -1.6)) scale(1.2);
 }
 
+/* The ring's opening line, readable at a glance: it says what the ring is about. */
 .circle__intro {
   position: absolute;
+  z-index: 3;
   top: clamp(5.5rem, 13vh, 8rem);
   left: var(--pad);
+  max-width: 24ch;
+  font-size: clamp(1.25rem, 2.2vw, 2.2rem);
+  font-weight: 560;
+  font-stretch: 86%;
+  letter-spacing: -0.012em;
+  line-height: 1.15;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
 }
 
 .circle__stops {
@@ -1350,37 +1359,45 @@ main {
   grid-area: 1 / 1;
   display: grid;
   justify-items: center;
-  gap: 0.4rem;
+  gap: clamp(0.5rem, 1.4vh, 0.9rem);
+  max-width: 64rem;
+  padding: 0 var(--pad);
   text-align: center;
 }
 
-.circle__year {
-  font-size: clamp(4rem, 13vw, 13rem);
+/* The audience is the line you read; the year sits over it in ember. */
+.circle__place {
+  font-size: clamp(2.6rem, 8vw, 8.5rem);
   font-weight: 680;
-  font-stretch: 76%;
+  font-stretch: 78%;
   letter-spacing: -0.03em;
-  line-height: 0.85;
-  font-variant-numeric: tabular-nums;
+  line-height: 0.92;
 }
 
-.circle__year .ln {
+.circle__place .ln {
   background: transparent;
   overflow: visible;
 }
 
-.circle__place {
+/* The year, on a small dark tab so it reads over a bright, warm frame. */
+.circle__year {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(6, 9, 12, 0.55);
   font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ember);
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+  color: var(--paper);
 }
 
 .circle__line {
-  max-width: 30ch;
-  font-size: clamp(0.95rem, 3.5vw, 1.3rem);
-  color: var(--mute);
-  padding: 0 var(--pad);
+  max-width: 40ch;
+  font-size: clamp(1rem, 1.5vw, 1.4rem);
+  line-height: 1.4;
+  color: rgba(243, 239, 231, 0.86);
 }
 
 .film .circle__stop .ln > span {
@@ -1403,13 +1420,13 @@ main {
   transform: translate3d(0, -105%, 0);
 }
 
-.film .circle__place,
+.film .circle__year,
 .film .circle__line {
   opacity: 0;
   transition: opacity 0.6s var(--ease) 0.2s;
 }
 
-.film .circle__stop.is-in .circle__place,
+.film .circle__stop.is-in .circle__year,
 .film .circle__stop.is-in .circle__line {
   opacity: 1;
 }
@@ -1543,52 +1560,117 @@ main {
   color: var(--mute);
 }
 
+/* The wall: the claim, why it's true, the two clients that lead, then everyone else as equals. */
 .cross__wall {
   position: absolute;
   left: var(--pad);
   right: var(--pad);
-  bottom: clamp(7rem, 16vh, 9.5rem);
+  bottom: clamp(6rem, 14vh, 8.5rem);
   display: grid;
-  gap: clamp(1.25rem, 3vh, 2rem);
-}
-
-.clients {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 0;
+  gap: clamp(1rem, 2.6vh, 1.75rem);
   max-width: 82rem;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
 }
 
-.clients li {
-  font-size: clamp(1.1rem, 2.1vw, 2rem);
+.cross__hed {
+  margin: 0;
+}
+
+/* Why they hire him, at reading size rather than as a footnote. */
+.cross__lead {
+  max-width: 40ch;
+  font-size: clamp(1.15rem, 1.8vw, 1.75rem);
   font-weight: 420;
-  font-stretch: 84%;
-  letter-spacing: -0.012em;
+  font-stretch: 92%;
+  letter-spacing: -0.008em;
+  line-height: 1.3;
+  color: rgba(243, 239, 231, 0.92);
 }
 
-.clients--featured li {
-  font-size: clamp(1.6rem, 3.2vw, 3.2rem);
-  font-weight: 580;
-  font-stretch: 86%;
-  letter-spacing: -0.02em;
+.cross__feat {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 4vw, 4rem);
+  margin-top: clamp(0.25rem, 1vh, 0.75rem);
 }
 
-.clients--secondary li {
-  font-size: clamp(1rem, 1.6vw, 1.6rem);
-  font-weight: 360;
+.cross__feat li {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding-top: clamp(0.7rem, 1.6vh, 1rem);
+  border-top: 1px solid rgba(243, 239, 231, 0.5);
+}
+
+.cross__name {
+  font-size: clamp(2.1rem, 4.8vw, 5.4rem);
+  font-weight: 660;
   font-stretch: 82%;
-  color: var(--mute);
+  letter-spacing: -0.026em;
+  line-height: 0.92;
 }
 
-.clients li::after {
-  content: '/';
-  margin: 0 0.7em;
+.cross__note {
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+  color: rgba(243, 239, 231, 0.78);
+}
+
+/* Everyone else: one size, one weight, one row of equals. */
+.cross__also {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5rem clamp(1rem, 2vw, 2rem);
+  padding-top: clamp(0.7rem, 1.6vh, 1rem);
+  border-top: 1px solid var(--line);
+}
+
+.cross__also-k {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--ember);
-  font-weight: 300;
 }
 
-.clients li:last-child::after {
-  content: none;
+.cross__also ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, max-content));
+  gap: 0.35rem clamp(1.25rem, 3vw, 3rem);
+}
+
+.cross__also li {
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+  font-weight: 460;
+  font-stretch: 88%;
+  letter-spacing: -0.006em;
+  white-space: nowrap;
+  color: rgba(243, 239, 231, 0.84);
+}
+
+@media (max-width: 900px) {
+  .cross__also ul {
+    grid-template-columns: repeat(2, minmax(0, max-content));
+  }
+}
+
+@media (max-width: 680px) {
+  .cross__wall {
+    bottom: 6.25rem;
+  }
+
+  .cross__feat {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .cross__also {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cross__also li {
+    white-space: normal;
+  }
 }
 
 /* ---------- 06 Stage: playbill ---------- */
@@ -3103,6 +3185,15 @@ a.case__media-placeholder:hover {
 
 .corp__hed {
   margin: 0;
+}
+
+/* His role, read with the headline rather than found in a caption. */
+.corp__role {
+  font-size: clamp(1rem, 1.4vw, 1.35rem);
+  font-weight: 520;
+  font-stretch: 92%;
+  letter-spacing: -0.006em;
+  color: var(--paper);
 }
 
 .corp__aside {
@@ -7117,8 +7208,9 @@ html.is-modal .dock {
 }
 
 /* ==================================================================
-   HOME · CREDITS (Why): "He's just a video editor." An end-credits roll
-   on black where every name is his, then Cut's razor lifts "just" out.
+   HOME · CREDITS (Why): "Idea to brand." An end-credits roll on black,
+   in the order a brand gets made. The role is the line you read, the
+   work sits under it, and his name comes once, on the last card.
    ================================================================== */
 
 .ch--why .ch__stage {
@@ -7171,7 +7263,7 @@ html.is-modal .dock {
   background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.72) 100%);
 }
 
-/* 1 · The assumption and 3 · the edit, centred on black. */
+/* 1 · The title card and 3 · the last card, centred on black. */
 .cr__open,
 .cr__close {
   position: absolute;
@@ -7180,68 +7272,43 @@ html.is-modal .dock {
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: clamp(1rem, 2.6vh, 1.75rem);
+  gap: clamp(0.9rem, 2.4vh, 1.6rem);
   padding: 0 var(--pad);
   text-align: center;
   pointer-events: none;
 }
 
-.cr__say {
-  font-size: clamp(2.4rem, 7.2vw, 8.4rem);
-  font-weight: 220;
+.cr__title {
+  font-size: clamp(3rem, 9vw, 10.5rem);
+  font-weight: 240;
   font-stretch: 75%;
-  letter-spacing: -0.024em;
-  line-height: 0.98;
+  letter-spacing: -0.026em;
+  line-height: 0.92;
 }
 
-/* When it comes back it is set like a title card, ready for the cut. */
-.cr__say--close {
-  font-weight: 580;
+.cr__title--close {
+  font-size: clamp(2.4rem, 6.4vw, 7.2rem);
+  font-weight: 560;
   font-stretch: 84%;
 }
 
-.cr__answer {
-  font-size: clamp(1.35rem, 3vw, 3.1rem);
+.cr__sub {
+  max-width: 34ch;
+  font-size: clamp(1.05rem, 1.6vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: rgba(243, 239, 231, 0.8);
+}
+
+/* The one time the name appears, set like a director's credit. */
+.cr__name {
+  padding-left: 0.32em;
+  font-size: clamp(1.3rem, 2.6vw, 2.6rem);
   font-weight: 300;
-  font-stretch: 84%;
-  letter-spacing: -0.012em;
-  line-height: 1.1;
-  color: var(--ember);
-}
-
-.cr__end {
-  display: grid;
-  justify-items: center;
-  gap: 1.25rem;
-  margin-top: clamp(0.5rem, 2.4vh, 1.75rem);
-  pointer-events: auto;
-}
-
-/* The studio card that closes a roll. */
-.cr__seal {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  font-family: var(--mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.18em;
+  font-stretch: 100%;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--dim);
-}
-
-.cr__seal b {
-  display: grid;
-  place-items: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  border: 1px solid rgba(243, 239, 231, 0.42);
-  border-radius: 50%;
-  font-family: var(--display);
-  font-size: 0.82rem;
-  font-weight: 720;
-  font-stretch: 80%;
-  letter-spacing: 0.02em;
-  color: var(--paper);
+  color: var(--ember);
 }
 
 .cr__foot {
@@ -7250,6 +7317,8 @@ html.is-modal .dock {
   justify-content: center;
   align-items: center;
   gap: 0.6rem 1.5rem;
+  margin-top: clamp(0.4rem, 2vh, 1.4rem);
+  pointer-events: auto;
 }
 
 .cr__foot .work-cta {
@@ -7290,17 +7359,19 @@ html.is-modal .dock {
 }
 
 .cr__roll {
-  --row: clamp(4.6rem, 11.5vh, 7.4rem);
+  --row: clamp(5.6rem, 14vh, 9rem);
+  /* Rows above the reading line: the window is that many, the line, then that many again. */
+  --mid: 3;
   position: absolute;
   z-index: 1;
   left: 0;
   right: 0;
   top: 50%;
-  height: calc(var(--row) * 7);
+  height: calc(var(--row) * (var(--mid) * 2 + 1));
   transform: translateY(-50%);
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 26%, #000 74%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 26%, #000 74%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent);
 }
 
 .film .cr__roll.rv--fade {
@@ -7316,17 +7387,19 @@ html.is-modal .dock {
 }
 
 .cr__list {
-  transform: translateY(calc(var(--row) * 3 - var(--pos, -3.5) * var(--row)));
+  transform: translateY(calc(var(--row) * var(--mid) - var(--pos, -3) * var(--row)));
   will-change: transform;
 }
 
 .cr__row {
   height: var(--row);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  column-gap: clamp(1.25rem, 3.4vw, 3.5rem);
-  opacity: 0.3;
+  align-content: center;
+  justify-items: center;
+  gap: 0.4rem;
+  padding: 0 var(--pad);
+  text-align: center;
+  opacity: 0.28;
   transition: opacity 0.5s ease;
 }
 
@@ -7334,49 +7407,39 @@ html.is-modal .dock {
   opacity: 1;
 }
 
+/* The role is the line you read: it gains weight and width as it crosses the reading line. */
 .cr__role {
-  display: grid;
-  justify-items: end;
-  gap: 0.3rem;
-  text-align: right;
-}
-
-.cr__role b {
-  font-family: var(--mono);
-  font-size: clamp(0.66rem, 0.8vw, 0.78rem);
-  font-weight: 400;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--mute);
-  transition: color 0.4s ease;
-}
-
-.cr__role small {
-  font-size: clamp(0.74rem, 0.85vw, 0.86rem);
-  color: var(--dim);
-}
-
-.cr__row.is-in .cr__role b {
-  color: var(--ember);
-}
-
-/* The same name, row after row: it gains weight as it crosses the reading line. */
-.cr__name {
-  justify-self: start;
-  font-size: clamp(1.7rem, 3.6vw, 3.6rem);
-  font-weight: 280;
-  font-stretch: 78%;
-  letter-spacing: -0.016em;
-  line-height: 1;
+  font-size: clamp(2.3rem, 6vw, 6.6rem);
+  font-weight: 300;
+  font-stretch: 76%;
+  letter-spacing: -0.024em;
+  line-height: 0.95;
   white-space: nowrap;
   transition:
     font-weight 0.8s var(--ease),
-    font-stretch 0.8s var(--ease);
+    font-stretch 0.8s var(--ease),
+    color 0.4s ease;
 }
 
-.cr__row.is-in .cr__name {
-  font-weight: 640;
+.cr__row.is-in .cr__role {
+  font-weight: 660;
   font-stretch: 90%;
+}
+
+/* The last credit is the point of the list. */
+.cr__row--last.is-in .cr__role {
+  color: var(--ember);
+}
+
+.cr__on {
+  font-size: clamp(0.95rem, 1.35vw, 1.3rem);
+  font-weight: 420;
+  color: rgba(243, 239, 231, 0.7);
+  transition: color 0.4s ease;
+}
+
+.cr__row.is-in .cr__on {
+  color: rgba(243, 239, 231, 0.94);
 }
 
 /* The reading line: two ember ticks at the edges, like the centre marks of a gate. */
@@ -7405,30 +7468,33 @@ html:not(.film) .cr__top {
 }
 
 @media (max-width: 680px) {
+  /* A shorter window, so no credit slides under the label at the top or the dock at the foot. */
   .cr__roll {
-    --row: clamp(5.8rem, 13.5vh, 7rem);
-  }
-
-  .cr__row {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    align-content: center;
-    row-gap: 0.4rem;
-    text-align: center;
+    --row: clamp(5.4rem, 13vh, 7rem);
+    --mid: 2;
   }
 
   .cr__role {
-    justify-items: center;
-    text-align: center;
+    font-size: clamp(2rem, 10vw, 3.2rem);
+    white-space: normal;
+  }
+
+  .cr__on {
+    font-size: 0.95rem;
+  }
+
+  .cr__title {
+    font-size: clamp(2.8rem, 14vw, 4.6rem);
+  }
+
+  .cr__title--close {
+    font-size: clamp(2.2rem, 10vw, 3.4rem);
   }
 
   .cr__name {
-    justify-self: center;
-    font-size: clamp(1.7rem, 8.4vw, 2.5rem);
-  }
-
-  .cr__say {
-    font-size: clamp(2.2rem, 10.6vw, 3.4rem);
+    padding-left: 0.22em;
+    font-size: clamp(1.1rem, 5.4vw, 1.6rem);
+    letter-spacing: 0.22em;
   }
 
   .cr__tick {
@@ -8494,6 +8560,76 @@ html:not(.film) .cr__top {
   .soc__also {
     flex-direction: column;
     gap: 0.35rem;
+  }
+}
+
+/* ---------- Moin: three titles in one row, each with where it was earned, in words ---------- */
+
+.self__titles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+  padding-top: clamp(0.6rem, 1.4vh, 0.9rem);
+  border-top: 1px solid var(--line);
+}
+
+.self__titles li {
+  align-content: start;
+  gap: 0.35rem;
+}
+
+.self__titles .titles__role {
+  font-size: clamp(1.2rem, 1.9vw, 2rem);
+  line-height: 1;
+}
+
+.self__titles .titles__org {
+  font-family: var(--display);
+  font-size: clamp(0.9rem, 1vw, 1.02rem);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--mute);
+}
+
+/* The contact line is the ask: set it to be read, not skimmed past. */
+.end-section__line {
+  max-width: 30ch;
+  font-size: clamp(1.15rem, 1.9vw, 1.85rem);
+  font-weight: 460;
+  font-stretch: 92%;
+  line-height: 1.3;
+  color: var(--paper);
+}
+
+@media (max-width: 809px) {
+  /* Phones: the section grows to fit, so nothing ends up under the dock. */
+  .ch--self {
+    height: auto;
+  }
+
+  .ch--self .ch__stage {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .ch--self .plain--self {
+    padding-bottom: 7.5rem;
+  }
+
+  .self__titles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .cross__wall {
+    bottom: 8.75rem;
+  }
+
+  /* The contact buttons and the footer line clear the dock. */
+  .end-section {
+    padding-bottom: 7.5rem;
   }
 }
 

@@ -13,7 +13,7 @@ export default function Page() {
       <main>
         <Story />
       </main>
-      <Loader frames={story.loader.frames} hero={storyShots[0]} name={story.hud.name} />
+      <Loader frames={story.loader.frames} hero={storyShots[0]} name={story.hud.name} role={story.loader.role} tag={story.loader.tag} />
     </>
   );
 }

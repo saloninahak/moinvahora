@@ -12,7 +12,20 @@ const FLIP_MS = 80;
 
 type Frame = { src: string; label: string };
 
-export function Loader({ frames, hero, name }: { frames: readonly Frame[]; hero: string; name: string }) {
+export function Loader({
+  frames,
+  hero,
+  name,
+  role,
+  tag,
+}: {
+  frames: readonly Frame[];
+  hero: string;
+  name: string;
+  /** The line under the name, and the three short lines on the right. */
+  role: string;
+  tag: readonly string[];
+}) {
   const [phase, setPhase] = useState<'load' | 'open' | 'gone'>('load');
   const root = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
@@ -115,7 +128,7 @@ export function Loader({ frames, hero, name }: { frames: readonly Frame[]; hero:
         {/* Left: name */}
         <div className="loader__cinema-left">
           <span className="loader__cinema-name">{name}</span>
-          <span className="loader__cinema-role">Editor · Creative Lead</span>
+          <span className="loader__cinema-role">{role}</span>
         </div>
 
         {/* Centre: changing image in a contained frame */}
@@ -138,9 +151,12 @@ export function Loader({ frames, hero, name }: { frames: readonly Frame[]; hero:
         {/* Right: tagline */}
         <div className="loader__cinema-right">
           <span className="loader__cinema-tag">
-            From the news desk<br />
-            to the product launch.<br />
-            Ahmedabad.
+            {tag.map((line, i) => (
+              <span key={line}>
+                {i > 0 ? <br /> : null}
+                {line}
+              </span>
+            ))}
           </span>
         </div>
 

@@ -5,15 +5,15 @@
  * one set-piece that uses the craft it is about:
  *   Hero    calm: who he is and the proof, on the first screen
  *   Cut     the sentence is edited down live as you scroll
- *   Credits "He's just a video editor.": an end-credits roll where every name is
- *           his, then Cut's razor lifts "just" out (Why)
+ *   Credits "Idea to brand.": an end-credits roll of the roles he has played, in
+ *           the order a brand needs them; his name once, at the end (Why)
  *   Product hard-cut montage that stops on the Mitrac C7 kiosk film (Scale)
  *   Corporate  product, SaaS and launch films, with a hire button
  *   Social  a brand season laid out as an edit timeline; the playhead plays it
  *   Reels   workshop, kids and artist reels
  *   Culture a playbill that scrolls past while the picture breathes to sound (Stage)
  *   Screen  a film leader counts down, then opening title cards for each work
- *   Range   a ring of frames that widens one kind of work at a time (Circle)
+ *   Range   a ring of frames that widens one audience at a time (Circle)
  *   Cross   live Ahmedabad and Melbourne clocks, a flight line, clients
  *   Moin    focus racks onto the person; his titles
  *   Contact his name, the links
@@ -465,6 +465,9 @@ function Corporate() {
           <div className="corp__intro">
             <span className="kicker rv rv--fade" data-at={0}>{c.kicker}</span>
             <Lines lines={[c.headline]} className="title title--lg corp__hed" at={0} />
+            <p className="corp__role rv rv--fade" data-at={0} style={{ '--d': '220ms' } as CSSProperties}>
+              {c.role}
+            </p>
           </div>
           <div className="corp__aside rv rv--fade" data-at={0} style={{ '--d': '160ms' } as CSSProperties}>
             <p className="corp__sub">{c.sub}</p>
@@ -834,17 +837,18 @@ function Circle() {
         </div>
       </div>
 
-      <p className="kicker circle__intro rv rv--fade" data-at={0} data-out={0.88}>
+      <p className="circle__intro rv rv--fade" data-at={0} data-out={0.88}>
         {c.intro}
       </p>
 
+      {/* The audience is the line you read; the year and the work sit with it. */}
       <ol className="circle__stops">
         {c.stops.map((s, i) => (
           <li key={i} className="circle__stop" data-item={i}>
-            <span className="circle__year">
-              <span className="ln"><span>{s.year}</span></span>
+            <span className="circle__year">{s.year}</span>
+            <span className="circle__place">
+              <span className="ln"><span>{s.place}</span></span>
             </span>
-            <span className="circle__place">{s.place}</span>
             <span className="circle__line">{s.line}</span>
           </li>
         ))}
@@ -932,28 +936,28 @@ function Cross() {
           <span className="cross__distance">{c.distance}</span>
         </div>
 
+        {/* Two clients lead at headline size; everyone else shares one row of equals. */}
         <div className="cross__wall">
-          <Lines lines={c.title} className="title title--lg" at={0.42} />
-          <ul className="clients clients--featured">
-            {c.clientsFeatured.map((name, i) => (
-              <li key={name} className="rv rv--fade" data-at={0.5 + i * 0.03}>
-                {name}
+          <Lines lines={c.title} className="title title--lg cross__hed" at={0.42} />
+          <p className="cross__lead rv rv--fade" data-at={0.46}>
+            {c.lead}
+          </p>
+          <ul className="cross__feat">
+            {c.featured.map((f, i) => (
+              <li key={f.name} className="rv rv--fade" data-at={0.5 + i * 0.03}>
+                <span className="cross__name">{f.name}</span>
+                <span className="cross__note">{f.note}</span>
               </li>
             ))}
           </ul>
-          <ul className="clients clients--secondary">
-            {c.clients.map((name, i) => (
-              <li key={name} className="rv rv--fade" data-at={0.56 + i * 0.03}>
-                {name}
-              </li>
-            ))}
-          </ul>
-          <p className="body rv rv--fade" data-at={0.64}>
-            {c.more}
-          </p>
-          <p className="body rv rv--fade" data-at={0.76}>
-            {c.after}
-          </p>
+          <div className="cross__also rv rv--fade" data-at={0.58}>
+            <span className="cross__also-k">{c.also.label}</span>
+            <ul>
+              {c.also.items.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </Chapter>

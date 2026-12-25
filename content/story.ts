@@ -46,9 +46,9 @@ export const storyShots = [
 
 export const story = {
   meta: {
-    title: 'Moin Vahora · Editor, creative lead, Ahmedabad.',
+    title: 'Moin Vahora \u00b7 Brand builder and creative lead, Ahmedabad',
     description:
-      'Product films, SaaS demos and launch coverage for tech companies, plus brand campaigns, workshops and Sufi stage work. Moin Vahora edits, directs and leads creative, in India and Australia.',
+      'Moin Vahora builds brands for companies and artists in India and Australia: the idea, the script, the content, the films and the launch. Creative Associate and Team Lead at Mantra Softech.',
   },
 
   hud: { name: 'Moin Vahora', primary: { label: 'All work', href: '/work' }, contact: 'Contact' },
@@ -95,6 +95,8 @@ export const story = {
       { src: '/images/project-mitras.jpg',        label: 'Australia' },
       { src: '/images/project-marhaba.jpg',       label: 'Marhaba' },
     ],
+    role: 'Brand builder \u00b7 Creative lead',
+    tag: ['From the first idea', 'to the brand it becomes.', 'Ahmedabad.'],
   },
 
   /* 1 \u00b7 Hero ----------------------------------------------------------------- */
@@ -113,7 +115,7 @@ export const story = {
       { w: 'Products.',     img: '/images/project-mfs210.jpg',        of: 'MFS210 \u00b7 Mantra Softech' },
       { w: 'Moments.',      img: '/images/project-gff.jpg',           of: 'Global Fintech Fest' },
     ],
-    sub: 'Nine years. One discipline: make it land. The brief, the frame, the cut \u2014 whatever it takes.',
+    sub: 'Brands, launches and stages for India and Australia. He starts with the audience and builds everything else around it.',
     imdb: { badge: 'IMDb', label: 'Featured on IMDb', cta: 'View credits', href: 'https://www.imdb.com/name/nm11477653/' },
     cue: 'Scroll',
     frameCaption: 'Now showing \u00b7 Selected work',
@@ -138,7 +140,7 @@ export const story = {
     badge: 'IMDb',
     kicker: 'Featured on IMDb',
     headline: 'Featured on IMDb.',
-    sub: 'Moin Vahora is a credited editor on IMDb — one of the few independent creative professionals from Ahmedabad with a verified IMDb profile. His credits include The Mr. D Show and work across TV, film and digital.',
+    sub: 'His screen credits are listed on IMDb, among them The Mr. D Show, a TV series on Maroo TV.',
     credit: { title: 'The Mr. D Show \u2013 Get Funny with Dhwani', role: 'Editor', year: '2020', type: 'TV Series' },
     cta: 'View full IMDb credits',
     href: 'https://www.imdb.com/name/nm11477653/',
@@ -164,44 +166,39 @@ export const story = {
       { t: '.', k: true },
     ],
     runtime: { from: 30, to: 4, label: 'Runtime' },
-    after: 'Gujarat Samachar and GTPL Hathway taught him to edit against the clock. Every project since gets the same test.',
+    after: 'Five years on the news desk at Gujarat Samachar and GTPL Hathway, where a story had to land before the next one broke. Every brand he builds is held to the same test.',
   },
 
-  /* 2b · Credits: "He's just a video editor." An end-credits roll where
-     every name is his; then the razor from Cut lifts "just" out. ---------- */
+  /* 2b · Credits: an end-credits roll on black, read in the order a brand
+     gets made, from the concept to the brand itself. The role is the big
+     line; his name appears once, at the end, where a film puts its own. --- */
   why: {
     chapter: 'Credits',
-    kicker: 'What people assume',
-    /** The sentence as tokens. `cut` marks the word the edit lifts out at the end. */
-    say: [
-      { t: 'He\u2019s' },
-      { t: ' just', cut: true },
-      { t: ' a video editor.' },
-    ],
     label: 'The credits',
-    /** Every role is a real credit, each with the project it comes from (see content/projects.ts). */
+    open: 'Idea to brand.',
+    openSub: 'The roles he has played, in the order a brand needs them.',
+    /** Every role is a real credit, with the work it comes from (see content/projects.ts). The last one is the point. */
     credits: [
-      { role: 'Editor',            on: 'The Mr. D Show \u00b7 on IMDb' },
-      { role: 'Chief Editor',      on: 'Iktara' },
-      { role: 'Documentary edit',  on: 'Hellaro \u00b7 National Award film' },
-      { role: 'Camera',            on: 'ICC T20 World Cup Final' },
-      { role: 'Photography',       on: 'INBL' },
-      { role: 'Direction',         on: 'The Bulleh Shah Project' },
-      { role: 'Motion graphics',   on: 'MFS210 \u00b7 Mitrac C7' },
-      { role: 'Audio engineering', on: 'Ishani Dave' },
-      { role: 'Concept & content', on: 'Navshakti Navratri' },
-      { role: 'Marketing plan',    on: 'INBL' },
-      { role: 'Script',            on: 'Rangtaali' },
-      { role: 'Copy',              on: 'Rangtaali \u00b7 banners and statics' },
-      { role: 'Social media',      on: 'Rangtaali \u00b7 Aishwarya Majmudar' },
-      { role: 'Brand management',  on: 'Rangtaali \u00b7 four editions' },
-      { role: 'Creative Head',     on: 'Rafinaama \u00b7 50+ artists' },
-      { role: 'Team Lead',         on: 'Mantra Softech' },
+      { role: 'Concept',          on: 'Navshakti Navratri \u00b7 Aishwarya Majmudar' },
+      { role: 'Script',           on: 'Rangtaali, Melbourne' },
+      { role: 'Direction',        on: 'The Bulleh Shah Project' },
+      { role: 'Camera',           on: 'ICC T20 World Cup Final \u00b7 Ishq Sufiyana' },
+      { role: 'Photography',      on: 'INBL' },
+      { role: 'Edit',             on: 'Iktara, as Chief Editor \u00b7 The Mr. D Show, on IMDb' },
+      { role: 'Documentary',      on: 'Hellaro, the National Award film' },
+      { role: 'Motion graphics',  on: 'MFS210 \u00b7 Mitrac C7' },
+      { role: 'Sound',            on: 'Ishani Dave' },
+      { role: 'Copy',             on: 'Rangtaali \u00b7 banners and statics' },
+      { role: 'Content',          on: 'Aishwarya Majmudar \u00b7 Aussizz Group' },
+      { role: 'Social media',     on: 'Rangtaali \u00b7 INBL' },
+      { role: 'Marketing plan',   on: 'INBL' },
+      { role: 'Launches',         on: 'BMW \u00b7 Mantra Softech' },
+      { role: 'Creative Head',    on: 'Rafinaama \u00b7 50+ artists on one stage' },
+      { role: 'Team Lead',        on: 'Mantra Softech' },
+      { role: 'Brand building',   on: 'Rangtaali \u00b7 four editions, run end to end' },
     ],
+    close: 'Every credit, one name.',
     name: 'Moin Vahora',
-    /** The card at the end of the roll, where a studio would put its logo. */
-    seal: { mark: 'MV', line: 'Ahmedabad \u00b7 since 2016' },
-    answer: 'He\u2019s also the rest of the credits.',
     /** Scrolls down to the Product chapter, where it holds on the kiosk film. */
     cta: { label: 'See the work', href: '#product' },
     more: { label: 'All work', href: '/work' },
@@ -210,7 +207,7 @@ export const story = {
   /* 3 · Product: montage of the rooms, then the kiosk film ------------------ */
   scale: {
     chapter: 'Product',
-    kicker: 'From the edit suite to the launch',
+    kicker: 'From the brief to the launch',
     reel: [
       { title: 'BMW',              note: 'Launch event \u00b7 campaign films',          shot: 2 },
       { title: 'Rafinaama',        note: '50+ artists \u00b7 Mohd Rafi centenary',      shot: 12 },
@@ -226,10 +223,10 @@ export const story = {
     /** The section's name is the kind of work; the film it holds on is the kicker. */
     hold: {
       title: 'Product',
-      note: 'Mitrac C7 kiosk film \u00b7 Mantra Softech \u00b7 2025',
+      note: 'Kiosk product film \u00b7 2025',
       shot: 17,
     },
-    after: 'Films that make kiosks, scanners and software look as good as they work.',
+    after: 'Mitrac C7 for Mantra Softech: hardware filmed to look as good as it works.',
     /** The full film behind the hold, opened in the player (same film as the corporate wall's first tile). */
     watch: {
       label: 'Watch the film',
@@ -248,9 +245,11 @@ export const story = {
   /* 3.2 · Corporate: the commercial side, for recruiters and companies ---- */
   corporate: {
     chapter: 'Corporate',
-    kicker: 'Corporate & commercial \u00b7 Mantra Softech, 2024 \u2013 now',
-    headline: 'Product films, SaaS demos and launches.',
-    sub: 'Concept, shoot, edit and motion for a biometrics and AI company: kiosks, scanners, software and the events that launch them.',
+    kicker: 'Corporate & commercial \u00b7 2024 \u2013 now',
+    headline: 'Mantra Softech, from brief to launch.',
+    /** Set under the headline at lead size, so the role is read with it, not found in a caption. */
+    role: 'Creative Associate and Team Lead',
+    sub: 'He runs the video work for a biometrics and AI company: concept, shoot, edit and motion for kiosks, scanners, SaaS and the events that launch them.',
     hint: 'Tap any film to watch it in full',
     /**
      * The video wall. `asset` names the muted highlight loop and poster in
@@ -274,8 +273,8 @@ export const story = {
     caseStudy: 'Case study',
     close: 'Close',
     hire: {
-      label: 'Hire Moin for corporate video',
-      href: 'mailto:vahoramoin2896@gmail.com?subject=Corporate%20video%20enquiry',
+      label: 'Hire Moin for your next launch',
+      href: 'mailto:vahoramoin2896@gmail.com?subject=Launch%20and%20product%20film%20enquiry',
     },
     more: { label: 'See all Tech & SaaS work', href: '/work?c=tech' },
   },
@@ -289,7 +288,7 @@ export const story = {
     kicker: 'Social media \u00b7 brand management',
     /** Line one is the part people already credit him with; line two is the job. */
     title: ['Attention is the edit.', 'Perception is the brand.'],
-    sub: 'An edit lasts a minute. A brand lasts a season. He runs the whole season: the brand, the script, the content, the copy and the page.',
+    sub: 'A reel wins a minute. A brand is built over a season. For Rangtaali in Melbourne he has run four of them end to end: the brand, the script, the content, the copy and the page.',
     sequence: 'Rangtaali \u00b7 a Navratri season',
     ruler: 'Season',
     monitor: 'Program',
@@ -378,8 +377,8 @@ export const story = {
   reels: {
     chapter: 'Reels',
     kicker: 'Reels \u00b7 workshops, kids & artists',
-    title: ['Cut for the scroll.'],
-    sub: 'Acting and casting workshops, a kids\u2019 workshop and artist reels he edited, vertical-first. Keep scrolling for the next one.',
+    title: ['Built for the scroll.'],
+    sub: 'Vertical-first reels for acting workshops, a kids\u2019 workshop and artists on tour. Keep scrolling for the next one.',
     label: 'Reels edited by Moin Vahora',
     short: 'Workshops, kids & artists',
     handle: 'moin_2896',
@@ -411,52 +410,58 @@ export const story = {
     ],
   },
 
-  /* 4 \u00b7 Circle, repurposed as Range: five worlds, one person ------------ */
+  /* 5 \u00b7 Range: the audiences he builds for. The audience is the big line;
+     the year and the work sit under it. ----------------------------------- */
   circle: {
     chapter: 'Range',
-    intro: 'He doesn\u2019t specialise. That\u2019s the point.',
+    intro: 'Every brand talks to someone. He finds out who first.',
     stops: [
       {
-        year: '2025',
-        place: 'Product & kiosk',
-        line: 'Mitrac C7. A kiosk product film for Mantra Softech, shot and animated so the hardware reads as premium.',
+        year: '2024 \u2013 now',
+        place: 'Tech buyers',
+        line: 'Mantra Softech. Biometric scanners, kiosks and SaaS, made clear in a minute and premium enough to trust.',
       },
       {
         year: '2025',
-        place: 'Sufi stage',
-        line: 'Rafinaama. Creative Head. 50 artists, one night \u2014 a four-hour concert for the centenary of Mohd Rafi.',
+        place: 'Concert audiences',
+        line: 'Rafinaama. A four-hour Mohd Rafi centenary with 50+ artists on one stage, with Moin as its Creative Head.',
+      },
+      {
+        year: '2023 \u2013 2026',
+        place: 'Families far from home',
+        line: 'Rangtaali, Melbourne. Navratri for the Gujarati community in Australia, run as a brand for four editions.',
       },
       {
         year: '2025',
-        place: 'Tech & product',
-        line: 'MFS210. India\u2019s first FAP 20 fingerprint scanner. Motion graphics, tight edit, premium feel.',
-      },
-      {
-        year: '2024',
-        place: 'Brand & social',
-        line: 'Aishwarya Majmudar. Reels, campaign content and social \u2014 built around one of Gujarat\u2019s most recognisable voices.',
+        place: 'An artist\u2019s fans',
+        line: 'Aishwarya Majmudar. Reels and campaign content around one of Gujarat\u2019s best-known voices.',
       },
       {
         year: '2019',
-        place: 'Documentary',
-        line: 'Hellaro. The National Award-winning Gujarati film. A garba a village forbade. He was there for the documentary.',
+        place: 'Cinema audiences',
+        line: 'Hellaro. The documentary of the first Gujarati film to win the National Award for Best Feature Film.',
       },
     ],
-    outro: 'Same eye. Completely different rooms.',
+    outro: 'Five audiences. Same instinct.',
   },
 
-  /* 6 \u00b7 Cross --------------------------------------------------------------- */
+  /* 6 \u00b7 Cross: Australia. Two clients lead; the rest share one line of equals. */
   cross: {
     chapter: 'Cross',
     kicker: 'Ahmedabad \u2192 Australia',
     from: { city: 'Ahmedabad', tz: 'Asia/Kolkata' },
     to:   { city: 'Australia', tz: 'Australia/Melbourne' },
     distance: '\u2248 10,100 km',
-    title: ['Brands hire him.'],
-    clientsFeatured: ['Aussizz Group \u00b7 Footscray', 'Grosco'],
-    clients: ['FTS Visa Services \u00b7 Sydney', 'Malabar Gold & Diamonds \u00b7 Australia', 'Shubh Aus Group \u00b7 Rangtaali'],
-    more: 'Also: Victory Group, AM Advisory, 1SELL, Organic Mantra and WholesaleSelect.com.',
-    after: 'He knows the audience because he is from it: Indian families building a life far from home.',
+    title: ['Brands in Australia hire him.'],
+    lead: 'He knows the audience because he is part of it: Indian families building a life far from home.',
+    featured: [
+      { name: 'Victory Group', note: 'Brand content and reels' },
+      { name: 'Aussizz Group', note: 'Migration and education, Footscray, Melbourne' },
+    ],
+    also: {
+      label: 'Also',
+      items: ['Grosco', 'FTS Visa Services', 'Malabar Gold & Diamonds', 'Shubh Aus Group', 'AM Advisory', '1SELL', 'Organic Mantra', 'WholesaleSelect.com'],
+    },
   },
 
   /* 4 \u00b7 Culture: the stage playbill ----------------------------------------- */
@@ -538,15 +543,15 @@ export const story = {
     chapter: 'Moin',
     over: 'The person behind it',
     title: ['Moin Vahora.'],
-    line: 'He listens first, frames second and cuts last. What he cares about is what the audience feels after the screen goes dark.',
+    line: 'He starts with the audience: who they are, what they already believe and what would make them care. Then he builds the brand, the film and the launch around that.',
     titles: [
-      { role: 'Chief Editor',  org: 'Iktara' },
-      { role: 'Creative Head', org: 'Rafinaama' },
-      { role: 'Team Lead',     org: 'Mantra Softech' },
+      { role: 'Brand management', org: 'Rangtaali, Melbourne' },
+      { role: 'Creative Head',    org: 'Rafinaama' },
+      { role: 'Team Lead',        org: 'Mantra Softech' },
     ],
     facts: [
-      { k: 'Since',  v: '2016, from the news desk' },
-      { k: 'Does',   v: 'Concept, direction, camera, edit, brand and social' },
+      { k: 'Builds', v: 'Brands, campaigns, films and launches' },
+      { k: 'For',    v: 'India and Australia, since 2016' },
       { k: 'Speaks', v: 'English, Hindi, Gujarati' },
     ],
   },
@@ -555,7 +560,7 @@ export const story = {
   end: {
     chapter: 'Contact',
     name: ['Moin', 'Vahora'],
-    line: 'Have a project that needs to land? Start here.',
+    line: 'Have a brand to build? Start here.',
     work: { label: 'See all work', href: '/work' },
     links: [
       { label: 'Email',     href: 'mailto:vahoramoin2896@gmail.com' },
