@@ -1,16 +1,19 @@
 'use client';
 
 /**
- * The home page story: nine chapters over one WebGL stage. Each chapter has
+ * The home page story: chapters over one WebGL stage. Each chapter has
  * one set-piece that uses the craft it is about:
  *   Hero    calm: who he is and the proof, on the first screen
  *   Cut     the sentence is edited down live as you scroll
- *   Scale   hard-cut montage that stops on the Mitrac C7 kiosk film
+ *   Why     "Just a video editor?": the cut strikes "Just"; his path; see the work
+ *   Product hard-cut montage that stops on the Mitrac C7 kiosk film (Scale)
  *   Corporate  product, SaaS and launch films, with a hire button
+ *   Social  brand management: branding, scripts, content and copy, Rangtaali as proof
  *   Reels   workshop, kids and artist reels
- *   Circle  a ring of frames that widens one kind of work at a time
+ *   Culture a playbill that scrolls past while the picture breathes to sound (Stage)
+ *   Screen  a web series and a song in a widescreen frame
+ *   Range   a ring of frames that widens one kind of work at a time (Circle)
  *   Cross   live Ahmedabad and Melbourne clocks, a flight line, clients
- *   Stage   a playbill that scrolls past while the picture breathes to sound
  *   Moin    focus racks onto the person; his titles
  *   Contact his name, the links
  */
@@ -21,6 +24,9 @@ import { Chapter, Lines, enterShot, setVar, showItem, showSteps } from '@/compon
 import { story, storyShots } from '@content/story';
 import { Haptic, hapticOnChange, buzz } from '@/lib/haptics';
 import { Hero } from '@/components/story/Hero';
+import { Why } from '@/components/story/Why';
+import { Social } from '@/components/story/Social';
+import { Screen } from '@/components/story/Screen';
 import { categories, projects, type Category } from '@content/projects';
 import { director } from '@/lib/director';
 import { pauseScroll, scrollToTarget } from '@/lib/lenis';
@@ -213,6 +219,7 @@ function Scale() {
   const n = c.reel.length;
   return (
     <Chapter
+      id="product"
       name={c.chapter}
       length={3.2}
       drive={(p, l, el) => {
@@ -778,7 +785,10 @@ function Circle() {
       length={3.5}
       drive={(p, l, el) => {
         const s = steps(range(l, 0.06, 0.84), n, 0.35);
-        direct({ shot: enterShot(el, p, 7, 8), focus: 0.75, warp: 0.35, dim: 0.72, zoom: 1.06 });
+        // After the Screen chapter (a normal page): the film window opens as the
+        // ring scrolls in, on a straight cut to its frame instead of a run of dissolves.
+        const enter = range(p, 0.05, window.innerHeight / el.offsetHeight);
+        direct({ shot: 8, cut: enter < 1 ? 1 : 0, win: smooth(enter), focus: 0.75, warp: 0.35, dim: 0.72, zoom: 1.06 });
         setVar(el, '--spin', l * 200 - 20, 2);
         setVar(el, '--grow', smooth(s.value / (n - 1)));
         showItem(el, s.index, l > 0.02);
@@ -930,7 +940,7 @@ function Cross() {
 }
 
 /* ======================================================================
-   7 · Stage: the playbill
+   7 · Culture (Stage): the playbill
    ====================================================================== */
 
 function Stage() {
@@ -944,8 +954,13 @@ function Stage() {
         const pos = range(l, 0.24, 0.96) * (n - 1);
         const active = Math.round(pos);
         const intro = l < 0.22;
+        // After the reels (a normal page): the film window opens as the section
+        // scrolls in, on a straight cut to the stage frame.
+        const enter = range(p, 0.05, window.innerHeight / el.offsetHeight);
         direct({
-          shot: intro ? enterShot(el, p, 10, 11) : c.bill[active].shot,
+          shot: intro ? 11 : c.bill[active].shot,
+          cut: enter < 1 ? 1 : 0,
+          win: smooth(enter),
           pulse: 1,
           warp: intro ? 0.55 : 0.3,
           dim: intro ? 0.7 : 0.66,
@@ -958,6 +973,9 @@ function Stage() {
       }}
       className="ch--stage"
     >
+      <p className="kicker stage__kicker rv rv--fade" data-at={0}>
+        {c.kicker}
+      </p>
       <div className="frame frame--center stage__verse">
         <Lines lines={c.headline} as="h2" className="verse verse--stage" at={0} out={0.21} />
       </div>
@@ -968,7 +986,7 @@ function Stage() {
               <span className="bill__title">{b.title}</span>
               <span className="bill__meta">
                 <span>{b.who}</span>
-                <span className="bill__role">{b.role}</span>
+                {b.role ? <span className="bill__role">{b.role}</span> : null}
                 {b.year ? <span className="bill__year">{b.year}</span> : null}
               </span>
             </li>
@@ -1180,12 +1198,15 @@ export function Story() {
       <Hero />
       <Imdb />
       <Cut />
+      <Why />
       <Scale />
       <Corporate />
+      <Social />
       <Reels />
+      <Stage />
+      <Screen />
       <Circle />
       <Cross />
-      <Stage />
       <Self />
       <End />
     </>

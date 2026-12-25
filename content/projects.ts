@@ -768,8 +768,8 @@ export const projects: Project[] = [
   },
 
   {
-    slug: 'daastaan-e-ghori',
-    title: 'Daastaan-e-Ghori',
+    slug: 'daastaan-e-ghoi',
+    title: 'Daastaan-e-Ghoi',
     client: 'Meet Dave',
     year: '2023',
     place: '',
@@ -777,7 +777,7 @@ export const projects: Project[] = [
     role: ['Film'],
     image: '/images/project-aishwarya.jpg',
     summary: 'A show by Meet Dave.',
-    story: ['Daastaan-e-Ghori is a 2023 show by Meet Dave, who plays the iktara in Iktara.'],
+    story: ['Daastaan-e-Ghoi is a 2023 show by Meet Dave, who plays the iktara in Iktara.'],
     media: [
       { type: 'video', src: '', driveLink: DRIVE.reel, caption: 'Reel_Charan Kanya_Meet Dave \u2014 Drive folder: Reel' },
     ],
@@ -812,24 +812,6 @@ export const projects: Project[] = [
     summary: 'A show by poet Ashish Bagrecha.',
     story: ['Sab Theek Ho Jaega is a show by poet Ashish Bagrecha.'],
     driveFolder: DRIVE.reel,
-    draft: true,
-  },
-
-  {
-    slug: 'mahahetwadi',
-    title: 'Mahahetwadi',
-    client: 'Mahahetwadi',
-    year: '',
-    place: 'Gujarat',
-    cats: ['stage', 'culture'],
-    role: ['Film', 'Editing'],
-    image: '/images/project-aishwarya.jpg',
-    summary: 'A film for Mahahetwadi.',
-    story: ['Moin edited the Mahahetwadi film.'],
-    media: [
-      { type: 'video', src: '', driveLink: DRIVE.reel, caption: 'Mahahetwadi \u2014 Drive folder: Reel' },
-    ],
-    driveFolder: 'https://drive.google.com/file/d/1s6Cq-EbdWfi_ccyYpjDBg-M6Pst0uhri/view?usp=drive_link',
     draft: true,
   },
 

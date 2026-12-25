@@ -7115,3 +7115,1027 @@ html.is-modal .dock {
     transition: none;
   }
 }
+
+/* ==================================================================
+   HOME · WHY and SOCIAL: plain sections of natural height. They are
+   never pinned, so on a short screen they grow instead of clipping.
+   ================================================================== */
+
+.ch--why,
+.ch--social {
+  height: auto;
+}
+
+.ch--why .ch__stage,
+.ch--social .ch__stage {
+  position: relative;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.why,
+.soc {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* ---------- Why: "Just a video editor?" ---------- */
+
+.why {
+  display: grid;
+  align-content: center;
+  gap: clamp(1.1rem, 3vh, 2.25rem);
+  padding: clamp(5.5rem, 12vh, 7rem) var(--pad) clamp(5.5rem, 11vh, 6.5rem);
+  background:
+    radial-gradient(55% 50% at 10% 15%, rgba(255, 106, 43, 0.08), transparent 62%),
+    radial-gradient(50% 45% at 92% 92%, rgba(80, 120, 255, 0.07), transparent 65%),
+    var(--ink);
+}
+
+.why__head {
+  display: grid;
+  gap: clamp(0.55rem, 1.5vh, 1rem);
+}
+
+.why__hed {
+  margin: 0;
+}
+
+.why__lead {
+  max-width: 36ch;
+}
+
+/* "Just": the label people reach for, set light and struck out with an
+   ember cut once the headline lands, like a clip lifted off the timeline. */
+.why__jab {
+  position: relative;
+  font-weight: 300;
+  font-stretch: 80%;
+  color: var(--mute);
+  text-decoration: none;
+}
+
+.why__jab::after {
+  content: '';
+  position: absolute;
+  left: -0.05em;
+  right: -0.05em;
+  top: 55%;
+  height: 0.07em;
+  background: var(--ember);
+  box-shadow: 0 0 14px var(--ember);
+  transform-origin: 0 50%;
+}
+
+.film .why__jab::after {
+  transform: scaleX(0);
+  transition: transform 0.7s var(--ease);
+}
+
+.film .why__hed.is-in .why__jab::after {
+  transform: scaleX(1);
+  transition-delay: 1.15s;
+}
+
+.why__points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 3rem);
+  max-width: 84rem;
+  padding-top: clamp(0.9rem, 2vh, 1.4rem);
+  border-top: 1px solid var(--line);
+}
+
+.why__point {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+}
+
+.why__n {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--ember);
+}
+
+.why__k {
+  font-size: clamp(1.1rem, 1.55vw, 1.5rem);
+  font-weight: 620;
+  font-stretch: 86%;
+  letter-spacing: -0.014em;
+  line-height: 1.12;
+}
+
+.why__v {
+  max-width: 40ch;
+  font-size: clamp(0.86rem, 0.98vw, 0.98rem);
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.why__path {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 84rem;
+}
+
+.why__path-k {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.why__steps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.why__step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  padding: 0.95rem 1rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+/* A mark on the line for each year: grey while he edits, ember once he runs the brand. */
+.why__step::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dim);
+}
+
+.why__step.is-lead {
+  border-top-color: rgba(255, 106, 43, 0.6);
+}
+
+.why__step.is-lead::before {
+  background: var(--ember);
+  box-shadow: 0 0 10px var(--ember);
+}
+
+.why__y {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--mute);
+}
+
+.why__step.is-lead .why__y {
+  color: var(--ember);
+}
+
+.why__role {
+  font-size: clamp(0.88rem, 1vw, 1rem);
+  font-weight: 600;
+  font-stretch: 88%;
+  line-height: 1.2;
+}
+
+.why__org {
+  font-size: 0.8rem;
+  color: var(--mute);
+}
+
+.why__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
+}
+
+.why__foot .work-cta {
+  margin-top: 0;
+}
+
+.why__more {
+  font-size: 0.95rem;
+  font-weight: 540;
+  text-decoration: none;
+  color: var(--mute);
+  transition: color 0.25s ease;
+}
+
+.why__more:hover,
+.why__more:focus-visible {
+  color: var(--paper);
+}
+
+/* ---------- Social: brand management ---------- */
+
+.soc {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(0.9rem, 2.4vh, 1.75rem);
+  padding: clamp(5.5rem, 12vh, 7rem) var(--pad) clamp(5.25rem, 10.5vh, 6.25rem);
+  /* Rangtaali's kumkum and marigold, low in the corners. */
+  background:
+    radial-gradient(55% 50% at 4% 100%, rgba(200, 16, 46, 0.13), transparent 62%),
+    radial-gradient(50% 45% at 96% 0%, rgba(245, 166, 35, 0.08), transparent 60%),
+    var(--ink);
+}
+
+.soc__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: end;
+  gap: clamp(1rem, 4vw, 4rem);
+}
+
+.soc__intro {
+  display: grid;
+  gap: clamp(0.5rem, 1.2vh, 0.8rem);
+}
+
+.soc__hed {
+  margin: 0;
+  font-size: clamp(2.2rem, 5.2vw, 6.2rem);
+}
+
+/* Line one is the part people already credit him with: quieter, so the eye moves on to line two. */
+.soc__was {
+  font-weight: 300;
+  color: var(--mute);
+}
+
+.soc__aside {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.soc__sub {
+  max-width: 36rem;
+  font-size: clamp(0.9rem, 1.1vw, 1.04rem);
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.soc__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
+}
+
+.soc__foot .work-cta {
+  margin-top: 0;
+}
+
+.soc__more {
+  font-size: 0.95rem;
+  font-weight: 540;
+  text-decoration: none;
+  color: var(--mute);
+  transition: color 0.25s ease;
+}
+
+.soc__more:hover,
+.soc__more:focus-visible {
+  color: var(--paper);
+}
+
+.soc__board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.5rem, 0.9vw, 0.9rem);
+}
+
+.soc__card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(0.6rem, 1.4vh, 1rem);
+  min-width: 0;
+  padding: clamp(0.85rem, 1.3vw, 1.25rem);
+  border: 1px solid var(--glass-line);
+  border-radius: clamp(0.5rem, 0.9vw, 0.8rem);
+  background: linear-gradient(180deg, rgba(243, 239, 231, 0.05), rgba(243, 239, 231, 0.015));
+  overflow: hidden;
+}
+
+.soc__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.soc__k {
+  font-size: clamp(1.25rem, 1.9vw, 1.9rem);
+  font-weight: 640;
+  font-stretch: 86%;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.soc__n {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--ember);
+}
+
+.soc__v {
+  font-size: clamp(0.84rem, 0.92vw, 0.95rem);
+  line-height: 1.45;
+  color: var(--mute);
+}
+
+/* The artefact on each card: a palette, a script, a grid, copy being written. */
+.soc__art {
+  display: grid;
+  align-content: center;
+  gap: 0.55rem;
+  min-height: 6.5rem;
+  padding: clamp(0.65rem, 1vw, 0.95rem);
+  border-radius: 0.4rem;
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 0 0 1px rgba(243, 239, 231, 0.06);
+  overflow: hidden;
+}
+
+.soc__swatches {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.soc__swatches i {
+  width: clamp(1.1rem, 1.7vw, 1.7rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(243, 239, 231, 0.2);
+}
+
+.soc__mark {
+  font-size: clamp(1.5rem, 2.8vw, 2.8rem);
+  font-weight: 720;
+  font-stretch: 78%;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  color: #f5a623;
+}
+
+.soc__tagline {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+/* Script and copy: the label on top, the written line as a bar under it. */
+.soc__art--script,
+.soc__art--copy {
+  gap: clamp(0.6rem, 1.4vh, 1rem);
+}
+
+.soc__line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.soc__line b {
+  font-weight: 400;
+  color: var(--ember);
+}
+
+.soc__line em {
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.soc__line i {
+  position: relative;
+  grid-column: 1 / -1;
+  display: block;
+  width: calc(var(--w, 0.8) * 100%);
+  height: 0.45rem;
+  border-radius: 2px;
+  background: rgba(243, 239, 231, 0.17);
+}
+
+/* The caret on the line still being written. */
+.soc__line i.is-typing::after {
+  content: '';
+  position: absolute;
+  top: -0.3rem;
+  bottom: -0.3rem;
+  right: -0.45rem;
+  width: 2px;
+  background: var(--ember);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+.soc__art--grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: stretch;
+  gap: 3px;
+}
+
+.soc__tile {
+  display: grid;
+  align-content: end;
+  min-height: 2.6rem;
+  padding: 0.3rem 0.35rem;
+  border-radius: 3px;
+  background: var(--c);
+  background:
+    linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.45)),
+    color-mix(in srgb, var(--c) 72%, #0b0d10);
+  font-family: var(--mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: rgba(243, 239, 231, 0.94);
+  overflow: hidden;
+}
+
+.soc__proof {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 0.75rem clamp(1rem, 3vw, 3rem);
+  padding-top: clamp(0.75rem, 1.8vh, 1.15rem);
+  border-top: 1px solid var(--line);
+}
+
+.soc__case {
+  display: grid;
+  gap: 0.3rem;
+  text-decoration: none;
+}
+
+.soc__case-k {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+
+.soc__case-t {
+  font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+  font-weight: 520;
+  line-height: 1.35;
+}
+
+.soc__case-cta {
+  font-size: 0.9rem;
+  font-weight: 560;
+  white-space: nowrap;
+  color: var(--mute);
+  transition: color 0.25s ease;
+}
+
+.soc__case:hover .soc__case-cta,
+.soc__case:focus-visible .soc__case-cta {
+  color: var(--paper);
+}
+
+.soc__also {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  font-size: 0.88rem;
+}
+
+.soc__also-k {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.soc__also ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+}
+
+.soc__also a {
+  color: var(--mute);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.soc__also a:hover,
+.soc__also a:focus-visible {
+  color: var(--paper);
+  border-bottom-color: var(--line);
+}
+
+/* Short laptop screens: tighter, so the board keeps its room. */
+@media (min-width: 681px) and (max-height: 780px) {
+  .why,
+  .soc {
+    padding-top: 4.75rem;
+  }
+
+  .why {
+    gap: 1rem;
+  }
+
+  .why__hed {
+    font-size: clamp(2.2rem, 5.2vw, 4.6rem);
+  }
+
+  .why__lead {
+    font-size: 1.15rem;
+  }
+
+  .why__v,
+  .soc__v {
+    font-size: 0.82rem;
+  }
+
+  .soc {
+    gap: 0.8rem;
+  }
+
+  .soc__hed {
+    font-size: clamp(2rem, 4.2vw, 3.6rem);
+  }
+
+  .soc__art {
+    min-height: 5.25rem;
+  }
+}
+
+/* Portrait tablets: two by two. */
+@media (min-width: 681px) and (max-width: 900px) {
+  .why__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 1.25rem;
+  }
+
+  .soc__head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .soc__board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .soc__proof {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phones: one column of reasons, the path as a vertical line, cards two by two. */
+@media (max-width: 680px) {
+  /* Bottom room so the last row clears the floating dock. */
+  .why,
+  .soc {
+    align-content: start;
+    padding: 5.5rem var(--pad) 7rem;
+  }
+
+  .why {
+    gap: 1.5rem;
+  }
+
+  .why__hed {
+    font-size: clamp(2.1rem, 9.4vw, 3rem);
+  }
+
+  .why__points {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .why__steps {
+    grid-template-columns: 1fr;
+  }
+
+  .why__step {
+    grid-template-columns: 3.3rem minmax(0, 1fr);
+    column-gap: 0.6rem;
+    row-gap: 0.1rem;
+    padding: 0.55rem 0 0.55rem 1rem;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .why__step.is-lead {
+    border-left-color: rgba(255, 106, 43, 0.6);
+  }
+
+  .why__step::before {
+    top: 0.85rem;
+    left: -4px;
+  }
+
+  .why__y {
+    grid-row: span 2;
+  }
+
+  .soc {
+    grid-template-rows: none;
+    gap: 1.5rem;
+  }
+
+  .soc__head {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .soc__hed {
+    font-size: clamp(1.9rem, 8.6vw, 3rem);
+  }
+
+  .soc__board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .soc__card {
+    gap: 0.6rem;
+    padding: 0.8rem;
+  }
+
+  .soc__k {
+    font-size: 1.15rem;
+  }
+
+  .soc__v {
+    font-size: 0.8rem;
+  }
+
+  .soc__art {
+    min-height: 5.5rem;
+    padding: 0.6rem;
+  }
+
+  /* Narrow cards: two tiles a row, so "Countdown" fits on its tile. */
+  .soc__art--grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .soc__tile {
+    min-height: 2.1rem;
+  }
+
+  .soc__proof,
+  .soc__case {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soc__line i.is-typing::after {
+    animation: none;
+  }
+}
+
+/* ---------- Culture: the section name over the playbill ---------- */
+
+.stage__kicker {
+  position: absolute;
+  z-index: 2;
+  top: clamp(5.5rem, 13vh, 8rem);
+  left: var(--pad);
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ==================================================================
+   HOME · SCREEN: a web series and a song in a widescreen frame, like a
+   monitor on set. One title at a time; scrolling cuts to the next.
+   ================================================================== */
+
+.ch--screen .ch__stage {
+  background:
+    radial-gradient(80% 60% at 50% 42%, rgba(255, 106, 43, 0.05), transparent 65%),
+    #040506;
+}
+
+.scr {
+  /* The frame's width: as wide as the page allows, or as tall as the screen allows at 2.39 : 1. */
+  --fw: min(100%, max(16rem, calc((100svh - 26rem) * 2.39)));
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(0.8rem, 2.2vh, 1.4rem);
+  padding: clamp(5.25rem, 11vh, 6.5rem) var(--pad) clamp(5.5rem, 11vh, 6.5rem);
+}
+
+.scr__head,
+.scr__credits {
+  width: var(--fw);
+}
+
+.scr__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.scr__count {
+  flex: none;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: var(--mute);
+}
+
+.scr__frame {
+  position: relative;
+  width: var(--fw);
+  aspect-ratio: 2.39 / 1;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #000;
+  box-shadow:
+    0 0 0 1px rgba(243, 239, 231, 0.08),
+    0 50px 120px -50px rgba(255, 106, 43, 0.35);
+}
+
+/* Vignette over the picture. */
+.scr__frame::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(130% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.scr__shot {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  transition: opacity 0.9s ease;
+}
+
+.film .scr__shot {
+  opacity: 0;
+}
+
+.film .scr__shot.is-in {
+  opacity: 1;
+}
+
+.scr__img {
+  position: absolute;
+  inset: -2%;
+  background-size: cover;
+  background-position: center 45%;
+  filter: saturate(0.92) contrast(1.06) brightness(0.8);
+}
+
+.scr__shot.is-in .scr__img {
+  animation: scr-push 16s ease-in-out infinite alternate;
+}
+
+@keyframes scr-push {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08) translateX(-1%);
+  }
+}
+
+/* Rule of thirds, as on a camera monitor. */
+.scr__guides {
+  --g: rgba(243, 239, 231, 0.13);
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--g), var(--g)) 33.333% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--g), var(--g)) 66.666% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--g), var(--g)) 0 33.333% / 100% 1px no-repeat,
+    linear-gradient(var(--g), var(--g)) 0 66.666% / 100% 1px no-repeat;
+}
+
+.scr__vf {
+  position: absolute;
+  z-index: 3;
+  width: clamp(0.9rem, 1.4vw, 1.3rem);
+  height: clamp(0.9rem, 1.4vw, 1.3rem);
+  border: 0 solid rgba(243, 239, 231, 0.6);
+}
+
+.scr__vf--tl { left: 4%; top: 7%; border-left-width: 1px; border-top-width: 1px; }
+.scr__vf--tr { right: 4%; top: 7%; border-right-width: 1px; border-top-width: 1px; }
+.scr__vf--bl { left: 4%; bottom: 7%; border-left-width: 1px; border-bottom-width: 1px; }
+.scr__vf--br { right: 4%; bottom: 7%; border-right-width: 1px; border-bottom-width: 1px; }
+
+.scr__slate,
+.scr__ratio {
+  position: absolute;
+  z-index: 3;
+  top: calc(7% + 0.05rem);
+  font-family: var(--mono);
+  font-size: clamp(0.56rem, 0.75vw, 0.68rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.scr__slate {
+  left: calc(4% + 1.9rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--paper);
+}
+
+.scr__slate::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--ember);
+  box-shadow: 0 0 10px var(--ember);
+  animation: blink 1.4s steps(1) infinite;
+}
+
+.scr__ratio {
+  right: calc(4% + 1.9rem);
+  color: var(--mute);
+}
+
+.scr__credits {
+  display: grid;
+}
+
+.scr__credit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.35rem 2rem;
+}
+
+/* One credit at a time, stacked in place; without JS they simply follow each other. */
+.film .scr__credit {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translate3d(0, 0.6rem, 0);
+  filter: blur(6px);
+  pointer-events: none;
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.9s var(--ease),
+    filter 0.7s var(--ease);
+}
+
+.film .scr__credit.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  pointer-events: auto;
+}
+
+.scr__title {
+  font-size: clamp(2rem, 4.4vw, 4.8rem);
+  font-weight: 640;
+  font-stretch: 84%;
+  letter-spacing: -0.026em;
+  line-height: 0.95;
+}
+
+.scr__line {
+  grid-column: 1;
+  max-width: 54ch;
+  font-size: clamp(0.88rem, 1.02vw, 1.02rem);
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.scr__meta {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  justify-items: end;
+  gap: 0.55rem;
+  text-align: right;
+}
+
+/* The collaborator, then Moin's role in ember, as on the Culture playbill. */
+.scr__with {
+  font-size: 0.92rem;
+  color: var(--mute);
+}
+
+.scr__role {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+
+.scr__meta a {
+  font-size: 0.95rem;
+  font-weight: 540;
+  text-decoration: none;
+  color: var(--mute);
+  transition: color 0.25s ease;
+}
+
+.scr__meta a:hover,
+.scr__meta a:focus-visible {
+  color: var(--paper);
+}
+
+/* Landscape phones: room for the frame and the title only. */
+@media (min-width: 681px) and (max-height: 520px) {
+  .scr {
+    gap: 0.6rem;
+    padding-top: 3.75rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .scr__line {
+    display: none;
+  }
+}
+
+/* Phones: a 16 : 9 frame, the credit under it. */
+@media (max-width: 680px) {
+  .scr {
+    --fw: 100%;
+    gap: 0.9rem;
+    padding: 5rem var(--pad) 6.5rem;
+  }
+
+  .scr__frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .scr__ratio {
+    display: none;
+  }
+
+  .scr__vf {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  .scr__slate {
+    left: calc(4% + 1.25rem);
+  }
+
+  .scr__credit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scr__title {
+    font-size: clamp(1.9rem, 9vw, 2.6rem);
+  }
+
+  .scr__meta {
+    grid-column: 1;
+    grid-row: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.9rem;
+    margin-top: 0.35rem;
+    text-align: left;
+  }
+
+  .scr__meta a {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scr__shot.is-in .scr__img,
+  .scr__slate::before {
+    animation: none;
+  }
+}

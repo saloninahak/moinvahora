@@ -7,16 +7,19 @@
  * not claims. Corporate and product work leads, for recruiters.
  *
  * Section order:
- *   1  Hero    who he is — the range in four words
- *   1b IMDb    on the record
- *   2  Cut     where the discipline comes from: the news desk
- *   3  Scale   the rooms — Mitrac C7, BMW, GFF, INBL, Gujarat Tourism
+ *   1  Hero       who he is — the range in four words
+ *   1b IMDb       on the record
+ *   2  Cut        where the discipline comes from: the news desk
+ *   2b Why        "Just a video editor?" — why an editor can run a brand; see the work
+ *   3  Product    montage of the rooms, then the Mitrac C7 kiosk film (key: scale)
  *   3b Corporate  product, SaaS, launches; hire button
- *   3c Reels   workshop, kids and artist reels
- *   4  Range   the breadth: five different kinds of work, five real projects
- *   6  Cross   Australia
- *   7  Stage   the artists
- *   8  Moin    the person
+ *   3c Social     brand management: branding, scripts, content, copy
+ *   3d Reels      workshop, kids and artist reels
+ *   4  Culture    poets, singers, storytellers: the playbill (key: stage)
+ *   4b Screen     a web series and a song, framed like cinema
+ *   5  Range      the breadth: five different kinds of work, five real projects
+ *   6  Cross      Australia
+ *   8  Moin       the person
  *   9  Contact
  */
 
@@ -164,9 +167,46 @@ export const story = {
     after: 'Gujarat Samachar and GTPL Hathway taught him to edit against the clock. Every project since gets the same test.',
   },
 
-  /* 3 · Scale --------------------------------------------------------------- */
+  /* 2b · Why: the question a recruiter has after the news desk ------------- */
+  why: {
+    chapter: 'Editor to brand',
+    kicker: 'The obvious question',
+    /** The headline: the edit strikes "Just" out of the label. */
+    jab: 'Just',
+    rest: ' a video editor?',
+    lead: 'He started on the timeline. Now he runs the brand.',
+    points: [
+      {
+        k: 'The edit is a brand decision.',
+        v: 'Every cut chooses what people see, in what order, and what they feel at the end. He has made those calls since 2016, on news, film, music and products.',
+      },
+      {
+        k: 'He already does the whole job.',
+        v: 'Rangtaali in Melbourne, four editions run end to end: the script, the reels, the banners, the statics and the social.',
+      },
+      {
+        k: 'Nothing gets lost in the handoff.',
+        v: 'The person who writes the idea is the person who cuts it, so it reaches the post the way it was planned.',
+      },
+    ],
+    pathLabel: 'The path',
+    /** `lead: true` marks the brand and leadership years (drawn in ember). Editor years from LinkedIn, as on /work/film. */
+    path: [
+      { y: '2016', role: 'Video Editor',                   org: 'Gujarat Samachar',     lead: false },
+      { y: '2019', role: 'Video Editor',                   org: 'GTPL Hathway',         lead: false },
+      { y: '2021', role: 'Senior Video Editor',            org: 'Konze India',          lead: false },
+      { y: '2023', role: 'Brand management',               org: 'Rangtaali, Melbourne', lead: true },
+      { y: '2024', role: 'Creative Associate & Team Lead', org: 'Mantra Softech',       lead: true },
+      { y: '2025', role: 'Creative Head',                  org: 'Rafinaama',            lead: true },
+    ],
+    /** Scrolls down to the Product chapter, where it holds on the kiosk film. */
+    cta: { label: 'See the work', href: '#product' },
+    more: { label: 'All work', href: '/work' },
+  },
+
+  /* 3 · Product: montage of the rooms, then the kiosk film ------------------ */
   scale: {
-    chapter: 'Scale',
+    chapter: 'Product',
     kicker: 'From the edit suite to the launch',
     reel: [
       { title: 'BMW',              note: 'Launch event \u00b7 campaign films',          shot: 2 },
@@ -180,12 +220,13 @@ export const story = {
       { title: 'Bulleh Shah Project', note: 'Abhivyakti \u00b7 Sufi theatre \u00b7 2025', shot: 12 },
       { title: 'Global Fintech Fest', note: 'Jio World Centre, Mumbai \u00b7 2025',    shot: 3 },
     ],
+    /** The section's name is the kind of work; the film it holds on is the kicker. */
     hold: {
-      title: 'Mitrac C7 kiosk',
-      note: 'Product film \u00b7 Mantra Softech \u00b7 2025',
+      title: 'Product',
+      note: 'Mitrac C7 kiosk film \u00b7 Mantra Softech \u00b7 2025',
       shot: 17,
     },
-    after: 'Product films, launches and live coverage, made to land.',
+    after: 'Films that make kiosks, scanners and software look as good as they work.',
   },
 
   /* Player: a full film or reel with sound, over the page --------------- */
@@ -224,6 +265,68 @@ export const story = {
       href: 'mailto:vahoramoin2896@gmail.com?subject=Corporate%20video%20enquiry',
     },
     more: { label: 'See all Tech & SaaS work', href: '/work?c=tech' },
+  },
+
+  /* 3.25 · Social: the brand side, so nobody files him under "editor" ------ */
+  social: {
+    chapter: 'Social',
+    kicker: 'Social media \u00b7 brand management',
+    /** Line one is the part people already credit him with; line two is the job. */
+    title: ['Attention is the edit.', 'Perception is the brand.'],
+    sub: 'Moin does both. He builds the look and the voice, writes his own scripts and copy, plans the content and runs the page, so the feed reads as one brand instead of a pile of posts.',
+    hire: {
+      label: 'Hire Moin to run your brand',
+      href: 'mailto:vahoramoin2896@gmail.com?subject=Brand%20%26%20social%20enquiry',
+    },
+    more: { label: 'See all brand work', href: '/work?c=brand' },
+    /** `art` picks the small artefact drawn on each card (see Social.tsx). */
+    pillars: [
+      { k: 'Branding', art: 'brand',  v: 'One look and one voice on every post and poster: the palette, the wordmark, the tone.' },
+      { k: 'Script',   art: 'script', v: 'He writes his own scripts, so the hook and the story are planned before the camera rolls.' },
+      { k: 'Content',  art: 'grid',   v: 'Countdowns, artist reveals, statics and reels, planned as one grid instead of one post at a time.' },
+      { k: 'Copy',     art: 'copy',   v: 'Captions, posters and banners, written in the brand\u2019s own voice.' },
+    ],
+    /** Rangtaali's identity, from its case study: kumkum, marigold and temple night. */
+    brand: {
+      name: 'Rangtaali',
+      note: 'Navratri \u00b7 Melbourne',
+      palette: [
+        { k: 'Kumkum',       hex: '#C8102E' },
+        { k: 'Marigold',     hex: '#F5A623' },
+        { k: 'Temple night', hex: '#1B1440' },
+        { k: 'Chalk',        hex: '#F3EFE7' },
+      ],
+    },
+    /** A reel script's shape: hook first. `w` is the width of the written line. */
+    script: [
+      { tc: '0:00', k: 'Hook',           w: 0.62 },
+      { tc: '0:03', k: 'Story',          w: 0.92 },
+      { tc: '0:20', k: 'Call to action', w: 0.44 },
+    ],
+    /** Rangtaali's campaign grid, as planned in its case study. */
+    grid: ['Countdown', 'Artist reveal', 'Static', 'Countdown', 'Last call', 'Event night'],
+    copy: [
+      { k: 'Caption', w: 0.86 },
+      { k: 'Poster',  w: 0.52 },
+      { k: 'Banner',  w: 0.7 },
+    ],
+    case: {
+      kicker: 'Case study \u00b7 Rangtaali, Melbourne',
+      line: 'Four editions of a Navratri garba in Australia, run end to end as a brand, 2023 \u2013 2026.',
+      label: 'Read the case study',
+      href: '/work/rangtaali-australia',
+    },
+    also: {
+      label: 'Also',
+      items: [
+        { t: 'Aishwarya Majmudar', href: '/work/aishwarya-majmudar' },
+        { t: 'INBL',               href: '/work/inbl' },
+        { t: 'Navshakti Navratri', href: '/work/navshakti-navratri' },
+        { t: 'Aussizz Group',      href: '/work/aussizz-group-footscray' },
+        { t: 'AM Advisory',        href: '/work/am-advisory' },
+        { t: '1SELL',              href: '/work/1sell' },
+      ],
+    },
   },
 
   /* 3.3 \u00b7 Reels: scrolled like Instagram -------------------------------- */
@@ -311,20 +414,51 @@ export const story = {
     after: 'He knows the audience because he is from it: Indian families building a life far from home.',
   },
 
-  /* 7 \u00b7 Stage --------------------------------------------------------------- */
+  /* 4 \u00b7 Culture: the stage playbill ----------------------------------------- */
   stage: {
-    chapter: 'Stage',
+    chapter: 'Culture',
+    kicker: 'Culture \u00b7 poetry, music and storytelling',
     headline: ['Poets, singers, storytellers', 'trust him with their stage.'],
+    /** Rows without a role or year leave them out. */
     bill: [
-      { title: 'Safar: A Poetic Journey', who: 'Gujarati web series',             role: 'Film',                  year: '2021',    shot: 14 },
+      { title: 'Amandeep',            who: 'Poetry show',                         role: '',                      year: '',        shot: 14 },
       { title: 'Iktara',              who: 'Hardik Dave \u00b7 Shabad Parikrama',  role: 'Chief Editor',          year: 'Ongoing', shot: 11 },
       { title: 'Rafinaama',           who: 'Mohd Rafi centenary \u00b7 50+ artists', role: 'Creative Head',        year: '2025',    shot: 12 },
       { title: 'The Bulleh Shah Project', who: 'Abhivyakti',                       role: 'Direction \u00b7 Camera \u00b7 Edit', year: '2025', shot: 12 },
       { title: 'Ishq Sufiyana',       who: 'Laksh Maheshwari',                    role: 'Camera \u00b7 Edit',     year: '2025',    shot: 11 },
       { title: 'Youforia: Parth',     who: 'Hrutul',                              role: 'Visual storytelling',   year: '2025',    shot: 14 },
       { title: 'Mohabbat Zindabad',   who: 'Live storytelling',                   role: 'Film',                  year: '2024',    shot: 14 },
-      { title: 'Daastaan-e-Ghori',    who: 'Meet Dave',                           role: 'Film',                  year: '2023',    shot: 13 },
-      { title: 'Marhaba',             who: 'Munaf Luhar',                         role: 'Edit',                  year: '',        shot: 13 },
+      { title: 'Daastaan-e-Ghoi',     who: 'Meet Dave',                           role: 'Film',                  year: '2023',    shot: 13 },
+    ],
+  },
+
+  /* 4b \u00b7 Screen: a web series and a song, framed like cinema --------------- */
+  screen: {
+    chapter: 'Screen',
+    kicker: 'Screen \u00b7 a web series and a song',
+    ratio: '2.39 : 1',
+    caseStudy: 'Case study',
+    items: [
+      {
+        title: 'Safar: A Poetic Journey',
+        tag: 'Web series',
+        year: '2021',
+        role: 'Film',
+        with: 'Dir. Prashant Deshaval',
+        line: 'A Gujarati web series released on YouTube, starring Aanchal Shah, Ricky Kesariya and Manasi Oza.',
+        img: '/images/svc-video-editing.jpg',
+        href: '/work/safar-a-poetic-journey',
+      },
+      {
+        title: 'Marhaba',
+        tag: 'Song',
+        year: '',
+        role: 'Edit',
+        with: 'Munaf Luhar',
+        line: 'A song by Munaf Luhar, a tribute to Ustad Nusrat Fateh Ali Khan, cut inside the language of Sufi qawwali.',
+        img: '/images/project-marhaba.jpg',
+        href: '/work/marhaba',
+      },
     ],
   },
 
